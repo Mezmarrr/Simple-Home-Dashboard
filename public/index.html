@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101610"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Home"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><title>Home</title><link rel="stylesheet" href="./style.css?v=1"></head><body>
+<aside>
+  <div class="brand" id="brand">HOME<span id="brandSub">LOCAL DASHBOARD</span></div>
+  <nav aria-label="Dashboard">
+    <button data-view="house" aria-current="page">⌂ <span>House</span></button>
+    <button data-view="cameras">◉ <span>Cameras</span></button>
+    <button data-view="contents">▣ <span>Home &amp; Contents</span></button>
+    <button data-view="connect">＋ <span>Connect</span></button>
+  </nav>
+  <div class="sidebar-note"><i></i><span>LOCAL ONLY<br><small>Nothing leaves your network.</small></span></div>
+</aside>
+<main>
+  <header>
+    <div class="hdr-title"><div class="eyebrow" id="eyebrow" hidden></div><h1 id="title">The house, right now.</h1><p id="subtitle"></p></div>
+    <div class="mode"><span id="mode-badge">HOME ASSISTANT: NOT CONNECTED</span><span id="clock"></span></div>
+  </header>
+
+  <section id="house" class="view">
+    <div class="toolbar">
+      <button id="live" class="toggle" aria-pressed="true">Live</button>
+      <button id="lights" class="toggle" aria-pressed="true">House lights on</button>
+      <button id="edit" class="toggle" aria-pressed="false" hidden>Edit layout</button>
+      <label for="scrub">Preview time of day</label>
+      <input id="scrub" type="range" min="0" max="1439" step="5" value="720">
+      <span id="scrubVal"></span>
+    </div>
+    <p class="note" id="editHint" hidden>Drag each dot to its spot on the house, then tap Done editing.</p>
+    <div class="overview-grid">
+      <article class="scene card">
+        <div class="scene-tag"><span>THE HOUSE</span><span id="scene-phase"></span></div>
+        <div id="stage">
+          <img id="day" src="./assets/house-day.jpg" alt="Aerial view of the house" draggable="false">
+          <img id="night" src="./assets/house-night.jpg" alt="" aria-hidden="true" draggable="false">
+          <img id="lit" src="./assets/house-night-lit.jpg" alt="" aria-hidden="true" draggable="false">
+          <div id="tint"></div>
+          <div id="glows"></div>
+          <div id="devices"></div>
+        </div>
+        <div class="scene-caption"><div><span>Follows the sun at your home’s location.</span><h2 id="caption"></h2></div></div>
+      </article>
+      <div class="cards">
+        <article class="card stat sun"><div class="label" id="sunLabel">NEXT SUNSET</div><div class="reading" id="sunReading">–</div><p id="sunNote"></p></article>
+        <article class="card stat lights"><div class="label">LIGHTS ON</div><div class="reading" id="lightsReading">–</div><p id="lightsNote">Needs Home Assistant.</p></article>
+        <article class="card stat outside"><div class="label">OUTSIDE</div><div class="reading"><span id="outReading">–</span><small id="outUnit">°C</small></div><p id="outNote">Needs Home Assistant.</p></article>
+        <article class="card stat cams"><div class="label">CAMERAS</div><div class="reading" id="camCount">5</div><p id="camNote"></p></article>
+      </div>
+    </div>
+    <div class="lower-grid">
+      <article class="card">
+        <div class="heading"><div class="eyebrow">SUN / TODAY</div><h2>How the day runs.</h2></div>
+        <div id="sunChart" class="chart"></div>
+        <p class="note">The shaded band is night. The marker shows the time you are viewing.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">TODAY / THE NUMBERS</div><h2>A little more context.</h2>
+        <div id="split"></div>
+        <p class="note">Calculated from your location. Home Assistant’s own sun data replaces this once connected.</p>
+      </article>
+    </div>
+
+    <article class="card" id="airCard" style="margin-top:20px" hidden>
+      <div class="heading"><div class="eyebrow">AIR / PURIFIER</div><h2 id="airTitle">Air purifier.</h2><p id="airSub" style="margin:0;font-size:13px"></p></div>
+      <div class="air-grid">
+        <div class="air-main"><div class="label" style="font:9px ui-monospace,monospace;letter-spacing:1px;color:var(--muted)">PM2.5</div><div class="reading" id="airPm">–</div><p id="airBand" style="font-size:12px;margin:0"></p></div>
+        <div id="airReadings" class="air-readings"></div>
+      </div>
+      <div id="airFilters"></div>
+      <p class="note" id="airNote">Bands: up to 12 µg/m³ good, up to 35 fair, up to 55 poor, above that very poor.</p>
+    </article>
+  </section>
+
+  <section id="contents" class="view" hidden>
+    <div class="section-intro"><div><div class="eyebrow">HOME &amp; CONTENTS / REGISTER</div><h2>Everything in the house.</h2></div><p>Appliances and belongings by room, with purchase details, warranty, service history, manuals and receipts.</p></div>
+    <div class="toolbar">
+      <button id="invAdd" type="button">Add item</button>
+      <input id="invSearch" type="search" placeholder="Search items" aria-label="Search items">
+      <button id="invExport" type="button">Export list (CSV)</button>
+      <span id="invNote" role="status" aria-live="polite"></span>
+    </div>
+    <div id="invStats" class="inv-stats"></div>
+    <div id="invChips" class="chips" role="group" aria-label="Categories"></div>
+    <div id="invList"></div>
+  </section>
+
+  <section id="cameras" class="view" hidden>
+    <div class="section-intro"><div><div class="eyebrow">CAMERAS / ON DEMAND</div><h2>Pick a camera to watch.</h2></div><p>Battery cameras sleep to save power, so live view only starts when you choose one.</p></div>
+    <div class="cam-layout">
+      <article class="card viewer">
+        <div class="viewer-screen" id="viewer">
+          <video id="camVideo" autoplay muted playsinline hidden></video>
+          <img id="camImg" alt="Live camera view" hidden>
+          <div id="viewerMsg">Choose a camera.</div>
+        </div>
+        <div class="viewer-bar"><span id="camName"></span><span><button id="camSound" type="button" hidden>Sound off</button> <button id="camFull" type="button" hidden>Full screen</button> <button id="camStop" type="button" hidden>Stop</button></span></div>
+      </article>
+      <div class="cam-list" id="camList"></div>
+    </div>
+  </section>
+
+  <section id="connect" class="view" hidden>
+    <div class="section-intro"><div><div class="eyebrow">SETUP / HOME ASSISTANT</div><h2>Link the house.</h2></div><p>Your address and token stay in this browser. Use this dashboard on your home network only.</p></div>
+    <article class="card">
+      <div class="eyebrow">STEP 1 / CONNECTION</div><h2>Home Assistant.</h2>
+      <form id="connForm" class="form" autocomplete="off">
+        <label>Server address<input id="haUrl" type="url" required placeholder="http://homeassistant.local:8123"></label>
+        <label>Long-lived access token<input id="haToken" type="password" required autocomplete="off" placeholder="Paste token"></label>
+        <div class="row"><button type="submit" id="connBtn">Connect</button><button type="button" id="discBtn" hidden>Disconnect</button><span id="connMsg" role="status" aria-live="polite"></span></div>
+      </form>
+      <p class="note">Create the token in Home Assistant: your profile page, Security tab, Long-lived access tokens, Create token.</p>
+    </article>
+    <article class="card" id="devCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 2 / DEVICES</div><h2>Choose what shows on the house.</h2>
+      <div class="form"><label>Search<input id="devSearch" type="search" placeholder="Filter by name"></label>
+      <label>Outside temperature sensor<select id="outSel"><option value="">None</option></select></label>
+      <label>Air purifier<select id="airSel"><option value="">None</option></select></label></div>
+      <div id="devList" class="devlist"></div>
+      <p class="note">Tick a device to put it on the house, then use <b>Edit layout</b> on the House page to drag it into position. Layout is saved to your Home Assistant user, so every screen shows the same house.</p>
+    </article>
+    <article class="card" id="camCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 3 / CAMERAS</div><h2>Choose your cameras.</h2>
+      <div id="camPick" class="devlist"></div>
+      <p class="note">Reolink adds several streams per camera, with names like Fluent and Clear. Fluent starts quicker; Clear is sharper. Tick the ones you want on the Cameras page.</p>
+    </article>
+  </section>
+
+  <footer><span id="data-time"></span><span>HOUSE DASHBOARD / PREVIEW</span></footer>
+</main>
+
+<dialog id="itemDlg" aria-labelledby="dlgTitle" autofocus tabindex="-1">
+  <form id="itemForm" autocomplete="off">
+    <div class="eyebrow">HOME &amp; CONTENTS</div><h2 id="dlgTitle">Item</h2>
+    <div class="fgrid">
+      <label class="wide">Name<input id="f_name" required placeholder="e.g. Dishwasher"></label>
+      <label>Category<input id="f_cat" list="catList" placeholder="e.g. Kitchen"></label><datalist id="catList"></datalist>
+      <label>Brand<input id="f_brand"></label>
+      <label>Model<input id="f_model"></label>
+      <label>Serial number<input id="f_serial"></label>
+      <label>Purchase date<input id="f_pdate" type="date"></label>
+      <label>Price<input id="f_price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Bought from<input id="f_store"></label>
+      <label>Warranty ends<input id="f_wend" type="date"></label>
+      <label class="wide">Manual link<input id="f_manual" type="url" placeholder="https://… (link to the manual online)"></label>
+      <label>Last serviced<input id="f_serv" type="date"></label>
+      <label>Service every (mo)<input id="f_int" type="number" min="1" max="120" inputmode="numeric" placeholder="If applicable"></label>
+      <label class="wide">Notes<textarea id="f_notes" rows="2"></textarea></label>
+    </div>
+    <div class="eyebrow" style="margin-top:22px">RECEIPTS &amp; PHOTOS</div>
+    <div class="row" style="margin:10px 0">
+      <label class="btn" id="scanLbl">Scan receipt<input id="scanIn" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="btn" id="addLbl">Add photos<input id="addIn" type="file" accept="image/*" multiple hidden></label>
+      <select id="attType" aria-label="Type of photo"><option>Receipt</option><option>Manual page</option><option>Serial label</option><option>Other</option></select>
+      <label class="chk"><input id="attEnh" type="checkbox" checked> Clean up as a document</label>
+    </div>
+    <p class="note" id="attNote" style="margin:0 0 8px"></p>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="row dlg-actions">
+      <button type="submit" id="itemSave">Save</button>
+      <button type="button" id="itemCancel">Cancel</button>
+      <button type="button" id="itemDelete" class="danger" hidden>Delete item</button>
+    </div>
+  </form>
+</dialog>
+<script src="./config.js?v=1"></script><script src="./app.js?v=1"></script><script src="./contents.js?v=1"></script>
+</body></html>
