@@ -21,5 +21,9 @@ window.HOUSE_CONFIG = {
   tempUnit: 'auto',       // 'auto' (follow Home Assistant), 'C' or 'F'
 
   // Live view stops by itself after this many minutes, to save battery cameras
-  cameraMinutes: 5
+  cameraMinutes: 5,
+
+  // Solar strip on the House page: "energy today" is refreshed every N minutes between these hours
+  // (24-hour clock), then holds the day total overnight. Power is always live.
+  solar: { refreshMinutes: 5, fromHour: 5, toHour: 19 }
 };

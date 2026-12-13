@@ -205,9 +205,10 @@ function onStateChanged(id){
   refreshDevice(id);
   var d=dom(id);
   if(d==='light'){countLights();tickSoon()}
-  if(id===layout.outside)showOutside();
+  if(id===outsideSource())showOutside();
   if(HA.airIds.indexOf(id)>-1)renderAir();
   if(id==='sun.sun')tickSoon();
+  window.HouseApp.onState.forEach(function(f){f(id)});
 }
 var tt=null;function tickSoon(){clearTimeout(tt);tt=setTimeout(tick,300)}
 function applySun(){var st=HA.states['sun.sun'];if(st)haSun={elevation:Number(st.attributes.elevation),rising:!!st.attributes.rising};else haSun=null}
@@ -225,12 +226,26 @@ function tempPref(){
 }
 function convTemp(v,from){var to=tempPref();if(from===to||(from!=='°C'&&from!=='°F'))return {v:v,u:from};
   return from==='°F'?{v:(v-32)*5/9,u:'°C'}:{v:v*9/5+32,u:'°F'}}
+var CONDITIONS={'clear-night':'Clear night','cloudy':'Cloudy','exceptional':'Unusual weather','fog':'Foggy','hail':'Hail','lightning':'Thunderstorms','lightning-rainy':'Thunderstorms and rain','partlycloudy':'Partly cloudy','pouring':'Heavy rain','rainy':'Rain','snowy':'Snow','snowy-rainy':'Sleet','sunny':'Sunny','windy':'Windy','windy-variant':'Windy and cloudy'};
+function outsideSource(){
+  if(layout.outside&&HA.states[layout.outside])return layout.outside;
+  var ids=Object.keys(HA.states).filter(function(id){return dom(id)==='weather'}).sort();
+  return ids.indexOf('weather.home')>-1?'weather.home':(ids[0]||'');
+}
 function showOutside(){
-  var st=layout.outside&&HA.states[layout.outside],v=st?parseFloat(st.state):NaN;
+  var id=outsideSource(),st=id&&HA.states[id],v=NaN,unit='',note='';
+  if(st&&dom(id)==='weather'){
+    v=parseFloat(st.attributes.temperature);unit=st.attributes.temperature_unit||'°C';
+    var hum=st.attributes.humidity;
+    note=[CONDITIONS[st.state]||'',hum!=null?Math.round(hum)+'% humidity':''].filter(Boolean).join(' · ')||'Local weather.';
+  }else if(st){v=parseFloat(st.state);unit=st.attributes.unit_of_measurement;note=nameOf(id)+'.'}
   if(st&&!isNaN(v)){
-    var cv=convTemp(v,st.attributes.unit_of_measurement);v=cv.v;$('outUnit').textContent=cv.u;
-    $('outReading').textContent=v.toFixed(1);$('outNote').textContent=nameOf(layout.outside)+'.';
-  }else{$('outReading').textContent='–';$('outNote').textContent=HA.on?'Pick a sensor in Setup.':'Needs Home Assistant.'}
+    var cv=convTemp(v,unit);v=cv.v;$('outUnit').textContent=cv.u;
+    $('outReading').textContent=v.toFixed(1);$('outNote').textContent=note;
+  }else{
+    $('outReading').textContent='–';
+    $('outNote').textContent=HA.on?(id?'No reading right now.':'Add a weather integration, or pick a sensor in Setup.'):'Needs Home Assistant.';
+  }
 }
 
 /* ---- Devices on the house ---- */
@@ -393,10 +408,13 @@ function shortName(id,prefix){
 
 /* ---- Setup: connection form and device picker ---- */
 function buildPicker(){
-  var sel=$('outSel');sel.textContent='';var none=document.createElement('option');none.value='';none.textContent='None';sel.appendChild(none);
-  Object.keys(HA.states).filter(function(id){
-    var st=HA.states[id];return dom(id)==='sensor'&&st.attributes&&st.attributes.device_class==='temperature';
-  }).sort().forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=nameOf(id);sel.appendChild(o)});
+  var sel=$('outSel');sel.textContent='';
+  var auto=document.createElement('option');auto.value='';auto.textContent='Automatic (local weather)';sel.appendChild(auto);
+  var addGroup=function(label,ids){if(!ids.length)return;var g=document.createElement('optgroup');g.label=label;
+    ids.forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=nameOf(id);g.appendChild(o)});sel.appendChild(g)};
+  var allIds=Object.keys(HA.states);
+  addGroup('Local weather',allIds.filter(function(id){return dom(id)==='weather'}).sort());
+  addGroup('Temperature sensors',allIds.filter(function(id){var st=HA.states[id];return dom(id)==='sensor'&&st.attributes&&st.attributes.device_class==='temperature'}).sort());
   sel.value=layout.outside||'';
   var as=$('airSel');as.textContent='';var an=document.createElement('option');an.value='';an.textContent='None';as.appendChild(an);
   var fans=Object.keys(HA.states).filter(function(id){return dom(id)==='fan'}).sort();
@@ -444,7 +462,7 @@ $('discBtn').addEventListener('click',function(){
   editing=false;$('stage').classList.remove('editing');$('editHint').hidden=true;
   camStop();renderDevices();countLights();showOutside();renderAir();renderCams();setStatus('NOT CONNECTED','Disconnected.');tick();
 });
-window.HouseApp={config:C,ha:HA,haCall:haCall,lsGet:lsGet,lsSet:lsSet,onConnected:[],onDisconnected:[],onShow:[]};
+window.HouseApp={config:C,ha:HA,haCall:haCall,lsGet:lsGet,lsSet:lsSet,onConnected:[],onState:[],onDisconnected:[],onShow:[]};
 /* When this page is shown inside Home Assistant (sidebar panel), borrow its login so no token is needed */
 function embeddedAuth(){
   try{

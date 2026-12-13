@@ -239,3 +239,26 @@ html{-webkit-text-size-adjust:100%}
 
 #invAdd{border-color:var(--gold);color:var(--gold)}
 @media(max-width:900px){.toolbar{margin-bottom:14px}.overview-grid{gap:14px}}
+
+/* ---------- solar strip ---------- */
+.solar{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:center;padding:16px 24px;border-bottom:1px solid #344530;background:var(--panel2);--p:0}
+.solar-now{display:flex;align-items:center;gap:16px;min-width:0}
+.solar-sun{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#fff0b8 0%,#d3b877 55%,rgba(211,184,119,0) 72%);opacity:calc(.35 + .65*var(--p));box-shadow:0 0 calc(4px + 26px*var(--p)) rgba(255,214,120,calc(.15 + .75*var(--p)));transition:opacity 1s ease,box-shadow 1s ease}
+.solar-main{min-width:0;flex:1}
+.solar-label{font:9px/1.6 ui-monospace,monospace;letter-spacing:1.5px;color:var(--muted)}
+.solar-big{font-size:32px;letter-spacing:-1.2px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.solar-big small{font-size:13px;letter-spacing:0;margin-left:5px;color:var(--muted)}
+.solar-bar{height:5px;background:#101610;border-radius:3px;overflow:hidden;margin:8px 0 4px;max-width:340px}
+.solar-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#aebf91,#d3b877);transition:width .8s ease}
+.solar small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.solar-today small{margin-top:2px}
+@media(max-width:900px){
+  .solar{grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px}
+  .solar-big{font-size:24px}
+  .solar-sun{width:26px;height:26px}
+  .solar-now{gap:10px}
+}
+@media(max-width:420px){.solar-sun{display:none}}
+@media(prefers-reduced-motion:reduce){.solar-sun,.solar-bar i{transition:none}}
+.solar .solar-big small{display:inline;margin-left:5px;font-size:13px}
+.dot{min-height:0;min-width:0;line-height:0}
