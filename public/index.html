@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101610"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Home"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><title>Home</title><link rel="stylesheet" href="./style.css?v=1"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101610"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Home"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><title>Home</title><link rel="stylesheet" href="./style.css?v=3"></head><body>
 <aside>
   <div class="brand" id="brand">HOME<span id="brandSub">LOCAL DASHBOARD</span></div>
   <nav aria-label="Dashboard">
@@ -28,8 +28,24 @@
     <p class="note" id="editHint" hidden>Drag each dot to its spot on the house, then tap Done editing.</p>
     <div class="overview-grid">
       <article class="scene card">
-        <div class="scene-tag"><span>THE HOUSE</span><span id="scene-phase"></span></div>
+        <div class="solar" id="solarStrip" hidden>
+          <div class="solar-now">
+            <div class="solar-sun" aria-hidden="true"></div>
+            <div class="solar-main">
+              <div class="solar-label">SOLAR NOW</div>
+              <div class="solar-big" id="solarNow">–</div>
+              <div class="solar-bar" id="solarBarWrap" hidden><i id="solarBar"></i></div>
+              <small id="solarPct"></small>
+            </div>
+          </div>
+          <div class="solar-today">
+            <div class="solar-label">ENERGY TODAY</div>
+            <div class="solar-big" id="solarEnergy">–</div>
+            <small id="solarNote"></small>
+          </div>
+        </div>
         <div id="stage">
+          <div class="scene-tag"><span>THE HOUSE</span><span id="scene-phase"></span></div>
           <img id="day" src="./assets/house-day.jpg" alt="Aerial view of the house" draggable="false">
           <img id="night" src="./assets/house-night.jpg" alt="" aria-hidden="true" draggable="false">
           <img id="lit" src="./assets/house-night-lit.jpg" alt="" aria-hidden="true" draggable="false">
@@ -112,7 +128,7 @@
     <article class="card" id="devCard" style="margin-top:20px" hidden>
       <div class="eyebrow">STEP 2 / DEVICES</div><h2>Choose what shows on the house.</h2>
       <div class="form"><label>Search<input id="devSearch" type="search" placeholder="Filter by name"></label>
-      <label>Outside temperature sensor<select id="outSel"><option value="">None</option></select></label>
+      <label>Outside temperature<select id="outSel"><option value="">None</option></select></label>
       <label>Air purifier<select id="airSel"><option value="">None</option></select></label></div>
       <div id="devList" class="devlist"></div>
       <p class="note">Tick a device to put it on the house, then use <b>Edit layout</b> on the House page to drag it into position. Layout is saved to your Home Assistant user, so every screen shows the same house.</p>
@@ -121,6 +137,16 @@
       <div class="eyebrow">STEP 3 / CAMERAS</div><h2>Choose your cameras.</h2>
       <div id="camPick" class="devlist"></div>
       <p class="note">Reolink adds several streams per camera, with names like Fluent and Clear. Fluent starts quicker; Clear is sharper. Tick the ones you want on the Cameras page.</p>
+    </article>
+    <article class="card" id="solarCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 4 / SOLAR</div><h2>Solar panels.</h2>
+      <div class="form">
+        <label>Solar power now<select id="solPower"><option value="">None</option></select></label>
+        <label>Solar energy today<select id="solEnergy"><option value="">None</option></select></label>
+        <label>Inverter size (kW)<input id="solMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 5"></label>
+      </div>
+      <p class="note" id="solarDetected" hidden>These sensors were picked automatically. Change them here if they are wrong.</p>
+      <p class="note">Power shows live. Energy today is refreshed every 5 minutes between 5 am and 7 pm, then holds the day total. Change the times in <code>config.js</code>. The inverter size sets the bar on the House page.</p>
     </article>
   </section>
 
@@ -161,5 +187,5 @@
     </div>
   </form>
 </dialog>
-<script src="./config.js?v=1"></script><script src="./app.js?v=1"></script><script src="./contents.js?v=1"></script>
+<script src="./config.js?v=3"></script><script src="./app.js?v=3"></script><script src="./contents.js?v=3"></script><script src="./solar.js?v=3"></script>
 </body></html>

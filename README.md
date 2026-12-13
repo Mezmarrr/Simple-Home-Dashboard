@@ -8,6 +8,7 @@ A small, local-first web page that shows your home as an **aerial picture that f
 
 - **Day and night house.** Your aerial photo crossfades between day, dusk and night using Home Assistant's `sun.sun`. Lights that are on glow on the house at night.
 - **Devices where they live.** Pick lights, switches, door and motion sensors, locks, covers and fans, then drag each one to its spot on the picture. Layout is saved to your Home Assistant user, so every screen shows the same house.
+- **Solar strip.** Live solar power and energy today across the top of the house picture, with a bar showing output against your inverter size. Energy today refreshes every 5 minutes between 5 am and 7 pm (configurable). See [docs/solar.md](docs/solar.md).
 - **Air purifier card.** Pick a purifier and it finds the related sensors on its own: PM2.5 with an air-quality rating, humidity, temperature, allergen index, filter life.
 - **Cameras.** Tap a camera to start live view (low-latency WebRTC, with an automatic fallback). Battery cameras only wake when you ask, and live view stops by itself.
 - **Home & Contents register.** An inventory of appliances by category (kitchen, laundry, ...) with purchase date, price, warranty, service history, manual link and **receipt scanning** from your phone camera. Warranty and service reminders, and CSV export for insurance.
