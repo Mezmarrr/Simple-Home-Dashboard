@@ -1,81 +1,61 @@
-# Home Dashboard for Home Assistant
+# Orbit Home
 
-A small, local-first web page that shows your home as an **aerial picture that follows the sun**, with your Home Assistant devices placed where they really are. No build step, no cloud, no third-party requests: it is plain HTML, CSS and JavaScript.
+A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
-![House at night, desktop](docs/images/desktop-night.png)
+![Illustrated roof with a solar array](dashboard/assets/roof.svg)
 
-## What it does
+## Install
 
-- **Day and night house.** Your aerial photo crossfades between day, dusk and night using Home Assistant's `sun.sun`. Lights that are on glow on the house at night.
-- **Devices where they live.** Pick lights, switches, door and motion sensors, locks, covers and fans, then drag each one to its spot on the picture. Layout is saved to your Home Assistant user, so every screen shows the same house.
-- **Solar strip.** Live solar power and energy today across the top of the house picture, with a bar showing output against your inverter size. Energy today refreshes every 5 minutes between 5 am and 7 pm (configurable). See [docs/solar.md](docs/solar.md).
-- **Air purifier card.** Pick a purifier and it finds the related sensors on its own: PM2.5 with an air-quality rating, humidity, temperature, allergen index, filter life.
-- **Cameras.** Tap a camera to start live view (low-latency WebRTC, with an automatic fallback). Battery cameras only wake when you ask, and live view stops by itself.
-- **Home & Contents register.** An inventory of appliances by category (kitchen, laundry, ...) with purchase date, price, warranty, service history, manual link and **receipt scanning** from your phone camera. Warranty and service reminders, and CSV export for insurance.
-- **Works on phones.** Bottom tab bar, full-screen item editor, install-to-home-screen support.
+**Upgrading from Simple Home Dashboard?** Install Orbit alongside the previous version. The source folder changed from `public` to `dashboard`. Keep `www/house` as a fallback and update your dashboard link to `/local/orbit/index.html` after testing. Orbit uses separate storage keys. Reassign your sensors and rooms in Connect. Existing inventory and layouts are not imported automatically.
 
-| Phone | Contents register |
-|---|---|
-| ![Phone](docs/images/phone-house.png) | ![Contents](docs/images/phone-contents.png) |
 
-## Quick start
+[Download the repository as a ZIP](https://github.com/Mezmarrr/Simple-Home-Dashboard/archive/refs/heads/main.zip) and extract it. You need an existing Home Assistant instance and permission to copy files to its configuration directory. The dashboard is a static site with no build step.
 
-1. Copy the **`public`** folder into your Home Assistant config folder as `www/house`, so that `index.html` ends up at `<config>/www/house/index.html`. If `www` did not exist, **restart Home Assistant once**. See [docs/hosting.md](docs/hosting.md) for every install type.
-2. Open `http://<your-home-assistant>:8123/local/house/index.html`.
-3. **Connect** page: paste a [long-lived access token](https://www.home-assistant.io/docs/authentication/#your-account-profile) and press Connect. (Skip this if you add it to the sidebar as below: it then signs in with your Home Assistant login.)
-4. Tick the devices you want, press **Edit layout** on the House page and drag them into place.
+1. Find the directory containing `configuration.yaml`. For Home Assistant Container, use the host folder mapped to `/config`.
+2. Copy the **dashboard** folder into **www** inside that directory. Rename the copy to **orbit**. Create **www** if needed. The resulting file should be `www/orbit/index.html`.
+3. If you just created **www**, restart Home Assistant. Append `/local/orbit/index.html` to the origin of your Home Assistant address and open it in your browser.
+4. Select **Connect**. Check the server address carefully. Use a long-lived access token from your Home Assistant profile under Security. A manual token is held in memory and you will need to reconnect after a reload. A same-origin embedded dashboard can use the parent login when available.
+5. Choose devices and select **Edit layout** on the house view to position them. Open **Floor plan view** and select a room to assign its entities.
 
-### Add it to the Home Assistant sidebar
+Alternatively, replace step 2 with this command from the extracted directory on a machine with Python 3 and access to the configuration folder.
 
-Settings, Dashboards, Add dashboard (new from scratch), open it, edit, Raw configuration editor, and paste:
-
-```yaml
-views:
-  - title: House
-    panel: true
-    cards:
-      - type: iframe
-        url: /local/house/index.html
-        aspect_ratio: 100%
+```sh
+python3 install.py /path/to/home-assistant-config
 ```
 
-## Use your own house
+The installer refuses to replace an existing installation. For upgrades, back up the installed folder and copy the new files manually, merging your custom settings and assets. Refresh the browser cache.
 
-The demo uses a drawn placeholder. To use your own aerial or drone photo, run the helper, which writes the day, night and lit-night images into `public/assets/`:
+## Try it offline
 
-```bash
-pip install pillow numpy
-python3 tools/make_variants.py my-house.jpg
-# optional: glow around the roof, and a shine on solar panels (pixel rectangles x0,y0,x1,y1)
-python3 tools/make_variants.py my-house.jpg --footprint "400,90,630,480;250,260,400,480" --sheen "290,280,410,370"
-```
+Open `dashboard/index.html` locally to explore the illustration, room layout and time slider. Live readings require a connection. Use your own trusted installation for sign-in.
 
-Any image proportions work. Details in [docs/customising.md](docs/customising.md).
+## Set up optional features
 
-## Settings
+- **Cameras** uses your existing camera entities. Live viewing depends on your browser and camera integration.
+- **Energy** accepts W, kW or MW for power and Wh, kWh or MWh for daily energy. Map grid, consumption and tariff inputs in **Connect → Rooms, energy, weather & server settings**. The illustrated solar outline follows positive production. Daylight uses example coordinates until the server supplies its location. The clock uses the browser time zone.
+- **Servers** displays sensor, binary sensor and update entities you choose. Add monitoring integrations to Home Assistant first. No host agent or direct access to a container engine is required.
+- **Contents** tracks purchases and warranties. Attachments require a writable Home Assistant local media source and an `orbit_inventory` folder beneath it. Check media permissions before uploading receipts.
+- **Budget** can display a separate trusted web app that permits embedding. Enter its address under Connect or leave it blank. No finance service or database is bundled.
+- **Focus** enlarges the house. Press Escape to exit. Tablet mode supports an idle clock.
 
-Edit `public/config.js` (no secrets go in there): title and menu text, fallback location, locale, currency, temperature unit, camera timeout. Once connected, location, currency and units come from Home Assistant.
+## Customise your installed copy
 
-## Requirements
+Edit `config.js` in the installed folder to change the title, currency, metrics and rooms. Use a three-letter currency code. Rates are entered in hundredths of the currency unit. The outside reading uses Celsius.
 
-- Home Assistant (any install type) on your local network.
-- A modern browser. Camera live view needs Home Assistant's WebRTC support (go2rtc). Without it the dashboard falls back to a slower basic stream.
-- Receipt photos are stored in Home Assistant's media folder, so a persistent `/media` is needed. See [docs/receipts-storage.md](docs/receipts-storage.md).
+![Example interior](dashboard/assets/plan.svg)
 
-## Privacy and security
+The drawings in `assets` share a 1600 × 1000 canvas. Edit `roof.svg`, `plan.svg` and `labels.svg` together. Match each room in `config.js` to its rectangle using the name, left edge, top edge, width and height. The solar outline is the `pvEdge` path in `index.html`. Keep room names unique.
 
-- Everything runs in your browser and talks only to **your** Home Assistant. There are no analytics, fonts or scripts loaded from other sites.
-- Your access token is stored in that browser's local storage (not used when embedded in the sidebar). Anyone with the token can control your home, so **use this on your home network and do not expose it to the internet** without proper authentication in front.
-- Inventory details are saved to your Home Assistant user data and mirrored in the browser. Receipts are stored in Home Assistant's media folder.
+## Privacy and sharing
 
-## Status
+Keep the repository separate from your installed copy. Home Assistant can serve files in `www` without authentication. Never put credentials, private images, addresses or backup files there. Use HTTPS and a trusted browser profile. Only connect to a server you control. Do not use a public hosted demo for sign-in.
 
-Built and used on a Home Assistant Container install. Some features, notably camera live view and receipt upload, follow Home Assistant's own protocols and were tested against a simulated server rather than every hardware combination, so please open an issue if something misbehaves. Include your Home Assistant version and what the connection message says.
+Device layouts, inventory and solar settings can be saved to Home Assistant user data and cached in the browser. Room mappings and the optional budget URL use browser storage. Disconnecting does not wipe that storage. Use separate browser profiles for different users or households.
 
-## Credits
+Before contributing, inspect the staged files and diff. Ignore rules do not protect edits to tracked files. Use only synthetic examples in screenshots and issues.
 
-Visual style inspired by [prmgr-observatory-starter](https://github.com/Mead42/prmgr-observatory-starter) (MIT). The day/night idea and camera signalling follow Home Assistant's own frontend behaviour.
+## Development
 
-## Licence
+Run `cd dashboard && node ../smoke.cjs` with Node.js 20 or newer for a simulated DOM startup and navigation check. No npm packages are required. Test camera playback and entity control separately against your own server.
 
-MIT, see [LICENSE](LICENSE).
+Released under the MIT License.
