@@ -1,9 +1,9 @@
 (function(){
 'use strict';
-var C = Object.assign({lat:51.48,lon:0,nightBelow:-6,dayAbove:4,brand:'HOME',brandSub:'LOCAL DASHBOARD',title:'',eyebrow:'',locale:'',currency:'',tempUnit:'auto',haUrl:'',cameraMinutes:5}, window.HOUSE_CONFIG||{});
+var C = Object.assign({lat:0,lon:0,nightBelow:-6,dayAbove:4,cameras:[],brand:'HOME',brandSub:'LOCAL DASHBOARD',title:''}, window.HOUSE_CONFIG||{});
 var $ = function(id){return document.getElementById(id)};
 var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))}, smooth=function(t){return t*t*(3-2*t)};
-var fmt=function(d){return d.toLocaleTimeString(C.locale||undefined,{hour:'numeric',minute:'2-digit'})};
+var fmt=function(d){return d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
 var HORIZON=-0.833;
 
 /* Sun position (NOAA-style approximation, ~0.1° accuracy) */
@@ -47,7 +47,7 @@ function dayInfo(d){
 
 /* State */
 var live=true, previewMins=720, lightsOn=true, nightAmount=0, viewDate=new Date(), haSun=null;
-var HA={config:null,url:'',subs:{},registry:[],airIds:[],on:false,ws:null,id:1,pending:{},states:{},manual:false,retry:null,lightsOn:0};
+var HA={url:'',subs:{},registry:[],airIds:[],on:false,ws:null,id:1,pending:{},states:{},manual:false,retry:null,lightsOn:0};
 var layout={devices:{},outside:'',air:''}, editing=false;
 
 function render(elevation,rising){
@@ -56,21 +56,19 @@ function render(elevation,rising){
   $('night').style.opacity=n.toFixed(3);
   $('lit').style.opacity=(HA.on?0:n*(lightsOn?1:0)).toFixed(3);
   $('glows').style.opacity=(HA.on?n:0).toFixed(3);
-  var litNow=HA.on?HA.lightsOn>0:lightsOn;
   $('tint').style.opacity=(clamp(1-Math.abs(elevation)/8,0,1)*0.55).toFixed(3);
   var label=elevation>=C.dayAbove?'Day':elevation<=C.nightBelow?'Night':(rising?'Sunrise':'Sunset');
   var ev=nextSunEvent(viewDate);
-  $('scene-phase').textContent=label.toUpperCase();
-  $('subtitle').textContent=label+' – '+ev.name+' '+fmt(ev.time);
-  $('caption').textContent=label==='Night'?(litNow?'Night, lights on.':'Night, lights off.'):label==='Day'?'Daytime.':label+'.';
+  $("scene-phase").textContent=(live?"":"PREVIEW · ")+label.toUpperCase();
+  $('subtitle').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('sunLabel').textContent='NEXT '+ev.name.toUpperCase();
   $('sunReading').textContent=fmt(ev.time);
-  $('sunNote').textContent=label+' now.';
+  $('sunNote').textContent=(ev.time.toDateString()===viewDate.toDateString()?'Today':'Tomorrow')+(live?'':' · Preview');
   drawChart();
 }
 
 function drawChart(){
-  var info=dayInfo(viewDate), W=600,H=200,L=30,R=10,T=10,B=26, pw=W-L-R, ph=H-T-B, ymin=-45, ymax=90;
+  var info=dayInfo(viewDate), W=360,H=130,L=18,R=18,T=10,B=26, pw=W-L-R, ph=H-T-B, ymin=-45, ymax=90;
   var X=function(m){return L+m/1440*pw}, Y=function(e){return T+(ymax-e)/(ymax-ymin)*ph};
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sun height across today">';
   // night band
@@ -100,9 +98,12 @@ function tick(){
   viewDate=d;
   var s=(live&&haSun)?haSun:sunPosition(d);
   render(s.elevation,s.rising);
-  $('clock').textContent=fmt(d)+(live?'':' (preview)');
+  $('clock').textContent=fmt(new Date());
   if(live){$('scrub').value=d.getHours()*60+d.getMinutes()}
   $('scrubVal').textContent=fmt(d);
+  $('scrub').setAttribute('aria-valuetext',fmt(d));
+  $('live').textContent=live?'Live':'Return to live';
+  $('caption').textContent=live?'Today':'Preview · '+fmt(d);
 }
 /* Hook for the Home Assistant stage: pass the sun.sun state object */
 window.setSunFromHA=function(st){haSun={elevation:Number(st.attributes.elevation),rising:!!st.attributes.rising};tick()};
@@ -111,12 +112,12 @@ $('scrub').addEventListener('input',function(e){live=false;previewMins=Number(e.
 $('live').addEventListener('click',function(){live=true;$('live').setAttribute('aria-pressed','true');tick()});
 $('lights').addEventListener('click',function(){
   lightsOn=!lightsOn;this.setAttribute('aria-pressed',String(lightsOn));
-  this.textContent=lightsOn?'House lights on':'House lights off';tick();
+  tick();
 });
 
 
 /* ================= Home Assistant ================= */
-var STORE_CONN='house.conn', STORE_LAYOUT='house.layout', DATA_KEY='house_dashboard';
+var STORE_CONN='orbit.conn', STORE_LAYOUT='orbit.layout', DATA_KEY='orbit_dashboard';
 var DOMAINS=['light','switch','fan','binary_sensor','lock','cover'];
 var dom=function(id){return id.split('.')[0]};
 var nameOf=function(id){var st=HA.states[id];return (st&&st.attributes&&st.attributes.friendly_name)||id};
@@ -124,7 +125,8 @@ function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 function setStatus(badge,msg,isErr){
-  $('mode-badge').textContent='HOME ASSISTANT: '+badge;
+  $('mode-badge').textContent=badge==='CONNECTED'?'Connected':badge==='NOT CONNECTED'?'Connect Home Assistant ↗':badge;
+  $('mode-badge').classList.toggle('online',badge==='CONNECTED');
   var m=$('connMsg');m.textContent=msg||'';m.className=isErr?'err':'';
 }
 function haSend(msg){
@@ -143,9 +145,17 @@ function haSubscribe(msg,cb){
     HA.ws.send(JSON.stringify(msg));
   });
 }
+function resetReadings(){
+  HA.on=false; HA.states={}; haSun=null;
+  editing=false; $('stage').classList.remove('editing'); $('editHint').hidden=true;
+  $('edit').textContent='Edit layout'; $('edit').setAttribute('aria-pressed','false');
+  $('edit').hidden=true; $('lights').hidden=false; $('devCard').hidden=true;
+  camStop(); renderDevices(); countLights(); showOutside(); renderAir(); renderCams(); tick();
+  window.HouseApp.onDisconnected.forEach(function(f){f()});
+}
 function haConnect(url,token){
   clearTimeout(HA.retry);HA.manual=false;
-  if(HA.ws){HA.ws.onclose=null;try{HA.ws.close()}catch(e){}}
+  if(HA.ws){if(HA.on)resetReadings();HA.ws.onmessage=null;HA.ws.onclose=null;try{HA.ws.close()}catch(e){}}
   setStatus('CONNECTING…','Connecting…');
   var ws;
   try{ws=new WebSocket(url.replace(/^http/,'ws').replace(/\/+$/,'')+'/api/websocket')}
@@ -164,8 +174,7 @@ function haConnect(url,token){
     }
   };
   ws.onclose=function(){
-    HA.on=false;camStop();$('edit').hidden=true;$('lights').hidden=false;
-    window.HouseApp.onDisconnected.forEach(function(f){f()});
+    resetReadings();
     if(HA.manual)return;
     setStatus('RECONNECTING…','Connection lost. Retrying…',true);
     HA.retry=setTimeout(function(){haConnect(url,token)},5000);
@@ -175,19 +184,21 @@ function haConnect(url,token){
 }
 function onAuthed(url,token){
   HA.on=true;HA.url=url;HA.token=token;
-  if(typeof token!=='function')lsSet(STORE_CONN,{url:url,token:token});
+  $('haToken').value='';
   setStatus('CONNECTED',typeof token==='function'?'Connected with your Home Assistant login.':'Connected.');
   $('discBtn').hidden=false;$('connBtn').textContent='Reconnect';$('edit').hidden=false;$('lights').hidden=true;$('devCard').hidden=false;
   Promise.all([
     haSend({type:'get_states'}),
     haSend({type:'frontend/get_user_data',key:DATA_KEY}),
     haSend({type:'subscribe_events',event_type:'state_changed'}),
-    haSend({type:'config/entity_registry/list'}),
-    haSend({type:'get_config'})
+    haSend({type:'config/entity_registry/list'}),haSend({type:'get_config'})
   ]).then(function(r){
+    const geo=r[4]?.result;
+    if(Number.isFinite(geo?.latitude)&&Number.isFinite(geo?.longitude)){
+      C.lat=geo.latitude;C.lon=geo.longitude;dayCache={};
+      $('eyebrow').textContent='HOME ASSISTANT';
+    }
     HA.registry=(r[3]&&r[3].success&&r[3].result)||[];
-    HA.config=(r[4]&&r[4].success&&r[4].result)||null;
-    if(HA.config&&typeof HA.config.latitude==='number'){C.lat=HA.config.latitude;C.lon=HA.config.longitude;dayCache={}}
     HA.states={};(r[0].result||[]).forEach(function(st){HA.states[st.entity_id]=st});
     var saved=r[1].success&&r[1].result&&r[1].result.value;
     if(saved&&saved.devices)layout=saved;else{var l=lsGet(STORE_LAYOUT);if(l&&l.devices){layout=l;saveLayout()}}
@@ -205,7 +216,7 @@ function onStateChanged(id){
   refreshDevice(id);
   var d=dom(id);
   if(d==='light'){countLights();tickSoon()}
-  if(id===outsideSource())showOutside();
+  if(id===outsideSource()||d==='weather'||id===layout.outside)showOutside();
   if(HA.airIds.indexOf(id)>-1)renderAir();
   if(id==='sun.sun')tickSoon();
   window.HouseApp.onState.forEach(function(f){f(id)});
@@ -217,15 +228,8 @@ function countLights(){
     if(dom(id)==='light'){all++;if(HA.states[id].state==='on')on++}});
   HA.lightsOn=on;
   $('lightsReading').textContent=HA.on?on:'–';
-  $('lightsNote').textContent=HA.on?'of '+all+' lights.':'Needs Home Assistant.';
+  $('lightsNote').textContent=HA.on?'of '+all+' lights.':'Connect to view ↗';
 }
-function tempPref(){
-  if(C.tempUnit==='C'||C.tempUnit==='F')return '°'+C.tempUnit;
-  var u=HA.config&&HA.config.unit_system&&HA.config.unit_system.temperature;
-  return u==='°F'?'°F':'°C';
-}
-function convTemp(v,from){var to=tempPref();if(from===to||(from!=='°C'&&from!=='°F'))return {v:v,u:from};
-  return from==='°F'?{v:(v-32)*5/9,u:'°C'}:{v:v*9/5+32,u:'°F'}}
 var CONDITIONS={'clear-night':'Clear night','cloudy':'Cloudy','exceptional':'Unusual weather','fog':'Foggy','hail':'Hail','lightning':'Thunderstorms','lightning-rainy':'Thunderstorms and rain','partlycloudy':'Partly cloudy','pouring':'Heavy rain','rainy':'Rain','snowy':'Snow','snowy-rainy':'Sleet','sunny':'Sunny','windy':'Windy','windy-variant':'Windy and cloudy'};
 function outsideSource(){
   if(layout.outside&&HA.states[layout.outside])return layout.outside;
@@ -240,11 +244,11 @@ function showOutside(){
     note=[CONDITIONS[st.state]||'',hum!=null?Math.round(hum)+'% humidity':''].filter(Boolean).join(' · ')||'Local weather.';
   }else if(st){v=parseFloat(st.state);unit=st.attributes.unit_of_measurement;note=nameOf(id)+'.'}
   if(st&&!isNaN(v)){
-    var cv=convTemp(v,unit);v=cv.v;$('outUnit').textContent=cv.u;
+    if(unit==='°F')v=(v-32)*5/9;
     $('outReading').textContent=v.toFixed(1);$('outNote').textContent=note;
   }else{
     $('outReading').textContent='–';
-    $('outNote').textContent=HA.on?(id?'No reading right now.':'Add a weather integration, or pick a sensor in Setup.'):'Needs Home Assistant.';
+    $('outNote').textContent=HA.on?(id?'No reading right now.':'Add a weather integration, or pick a sensor in Connect.'):'Connect to view ↗';
   }
 }
 
@@ -317,7 +321,7 @@ $('edit').addEventListener('click',function(){
 });
 
 
-/* ---- Air purifier (philips-airpurifier-coap and similar) ---- */
+/* ---- Air purifier ---- */
 function numState(id){var st=HA.states[id],v=st?parseFloat(st.state):NaN;return isNaN(v)?null:v}
 function unitOf(id){var st=HA.states[id];return (st&&st.attributes&&st.attributes.unit_of_measurement)||''}
 function airRelated(fanId){
@@ -343,7 +347,7 @@ function fmtVal(id){
   var st=HA.states[id];if(!st||st.state==='unavailable'||st.state==='unknown')return '–';
   var v=parseFloat(st.state),u=unitOf(id);
   if(isNaN(v))return st.state;
-  if(u==='°F'||u==='°C'){var cv=convTemp(v,u);v=cv.v;u=cv.u}
+  if(u==='°F'){v=(v-32)*5/9;u='°C'}
   return (Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10)+(u?' '+u:'');
 }
 function renderAir(){
@@ -450,19 +454,19 @@ $('connForm').addEventListener('submit',function(e){
   e.preventDefault();
   var url;
   try{var u=new URL($('haUrl').value.trim());if(!/^https?:$/.test(u.protocol))throw 0;url=u.origin}
-  catch(err){setStatus('NOT CONNECTED','That address doesn’t look right. Try http://homeassistant.local:8123',true);return}
+  catch(err){setStatus('NOT CONNECTED','That address doesn’t look right. Try https://ha.example.com',true);return}
   $('haUrl').value=url;
   haConnect(url,$('haToken').value.trim());
 });
 $('discBtn').addEventListener('click',function(){
   HA.manual=true;clearTimeout(HA.retry);if(HA.ws)HA.ws.close();
   try{localStorage.removeItem(STORE_CONN)}catch(e){}
-  HA.on=false;haSun=null;HA.states={};$('haToken').value='';$('discBtn').hidden=true;$('connBtn').textContent='Connect';
+  HA.on=false;HA.token=null;haSun=null;HA.states={};$('haToken').value='';$('discBtn').hidden=true;$('connBtn').textContent='Connect';
   $('edit').hidden=true;$('lights').hidden=false;$('devCard').hidden=true;
   editing=false;$('stage').classList.remove('editing');$('editHint').hidden=true;
   camStop();renderDevices();countLights();showOutside();renderAir();renderCams();setStatus('NOT CONNECTED','Disconnected.');tick();
 });
-window.HouseApp={config:C,ha:HA,haCall:haCall,lsGet:lsGet,lsSet:lsSet,onConnected:[],onState:[],onDisconnected:[],onShow:[]};
+window.HouseApp={config:C,show:show,openCamera:function(id){if(HA.on&&HA.states[id]){show('cameras');camStart(id)}},ha:HA,haCall:haCall,lsGet:lsGet,lsSet:lsSet,onConnected:[],onState:[],onDisconnected:[],onShow:[]};
 /* When this page is shown inside Home Assistant (sidebar panel), borrow its login so no token is needed */
 function embeddedAuth(){
   try{
@@ -484,14 +488,14 @@ window.HouseApp.getToken=function(){
 (function init(){
   var emb=embeddedAuth();
   if(emb){$('haUrl').value=window.location.origin;haConnect(window.location.origin,freshToken(emb));return}
-  var saved=lsGet(STORE_CONN);
-  $('haUrl').value=(saved&&saved.url)||C.haUrl||(/^https?:$/.test(location.protocol)&&/\/local\//.test(location.pathname)?location.origin:'');
-  if(saved&&saved.url&&saved.token){$('haToken').value=saved.token;haConnect(saved.url,saved.token)}
+  $('haUrl').value=C.haUrl||(/^https?:$/.test(location.protocol)?location.origin:'');
 })();
 
 /* Views */
 function show(v){
   document.body.dataset.view=v;
+  $('title').textContent=v==='house'?C.title:document.querySelector('nav [data-view="'+v+'"] span').textContent;
+  window.scrollTo(0,0);
   if(window.HouseApp.onShow)window.HouseApp.onShow.forEach(function(f){f(v)});
   if(v!=='cameras'&&cam.id)camStop();
   document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!==v});
@@ -517,7 +521,7 @@ function camStop(message){
   var im=$('camImg');im.onerror=null;im.removeAttribute('src');im.hidden=true;
   cam.id=null;camMarkPressed();
   $('camStop').hidden=true;$('camSound').hidden=true;$('camFull').hidden=true;$('camName').textContent='';
-  camMsg(message||(camIds().length?'Choose a camera.':(HA.on?'No cameras selected. Pick some in Setup.':'Connect Home Assistant to see your cameras.')));
+  camMsg(message||(camIds().length?'Choose a camera.':(HA.on?'No cameras selected. Pick some in Connect.':'Connect Home Assistant to see your cameras.')));
 }
 function camStart(id){
   camStop();cam.id=id;var gen=cam.gen;camMarkPressed();
@@ -599,7 +603,7 @@ function renderCams(){
     list.appendChild(b);
   });
   $('camCount').textContent=HA.on?camIds().length:'–';
-  $('camNote').textContent=HA.on?(camIds().length?'on the Cameras page.':'Pick cameras in Setup.'):'Needs Home Assistant.';
+  $('camNote').textContent=HA.on?(camIds().length?'on the Cameras page.':'Pick cameras in Connect.'):'Connect to view ↗';
   if(!cam.id)camStop();
 }
 function buildCamPicker(){
@@ -607,7 +611,7 @@ function buildCamPicker(){
   var ids=Object.keys(HA.states).filter(function(id){return dom(id)==='camera'}).sort(function(a,b){return nameOf(a).localeCompare(nameOf(b))});
   $('camCard').hidden=!HA.on;
   if(!layout.cameras&&ids.length){layout.cameras=ids.filter(function(id){return !/snapshot/i.test(id+nameOf(id))});saveLayout()}
-  if(!ids.length){var p=document.createElement('p');p.className='note';p.textContent='No cameras found in Home Assistant yet. Add the Reolink integration first.';box.appendChild(p);return}
+  if(!ids.length){var p=document.createElement('p');p.className='note';p.textContent='No cameras found in Home Assistant yet. Add a camera integration first.';box.appendChild(p);return}
   ids.forEach(function(id){
     var row=document.createElement('label');row.className='dev';
     var cb=document.createElement('input');cb.type='checkbox';cb.checked=(layout.cameras||[]).indexOf(id)>-1;
@@ -630,11 +634,19 @@ $('camFull').addEventListener('click',function(){
 $('camSound').addEventListener('click',function(){var v=$('camVideo');v.muted=!v.muted;this.textContent=v.muted?'Sound off':'Sound on'});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&cam.id)camStop('Stopped to save battery. Choose a camera to watch again.')});
 
-if(C.eyebrow){$('eyebrow').textContent=C.eyebrow;$('eyebrow').hidden=false}
 $('brand').firstChild.nodeValue=C.brand;$('brandSub').textContent=C.brandSub;
 if(C.title)$('title').textContent=C.title;
-(function(){var im=$('day');function ar(){if(im.naturalWidth)$('stage').style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(4))}
-  if(im.complete)ar();else im.addEventListener('load',ar)})();
+$('mode-badge').onclick=function(){show('connect')};
+document.querySelectorAll('.stat').forEach(function(card){
+  var action=document.createElement('button');
+  action.className='statAction';
+  action.setAttribute('aria-label',card.querySelector('.label').textContent+' details');
+  action.onclick=function(){
+    if(card.classList.contains('sun')){ $('scrub').focus(); return }
+    show(HA.on&&card.classList.contains('cams')?'cameras':'connect');
+  };
+  card.appendChild(action);
+});
 renderCams();
-tick();setInterval(function(){if(live)tick()},30000);
+tick();setInterval(function(){tick()},30000);
 })();

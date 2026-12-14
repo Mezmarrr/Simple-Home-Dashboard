@@ -2,7 +2,7 @@
 'use strict';
 var App=window.HouseApp;if(!App)return;
 var $=function(id){return document.getElementById(id)};
-var KEY='house_inventory',LSKEY='house.inventory',MEDIA='media-source://media_source/local/house_inventory';
+var KEY='orbit_inventory',LSKEY='orbit.inventory',MEDIA='media-source://media_source/local/orbit_inventory';
 var DEFAULT_CATS=['Kitchen','Laundry','Living room','Bedrooms','Bathroom','Heating & cooling','Outdoor & garage','Tech & network','Cleaning','Other'];
 var inv={items:[]},filterCat='All',query='',cur=null,isNew=false,uploaded=[],toDelete=[],urlCache={};
 
@@ -10,13 +10,9 @@ var inv={items:[]},filterCat='All',query='',cur=null,isNew=false,uploaded=[],toD
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function parseD(iso){return iso?new Date(iso+'T00:00:00'):null}
-function fmtD(iso){var d=parseD(iso);return d&&!isNaN(d)?d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):''}
+function fmtD(iso){var d=parseD(iso);return d&&!isNaN(d)?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}
 function addMonths(iso,n){var d=parseD(iso);if(!d)return null;d.setMonth(d.getMonth()+Number(n));return d}
-function loc(){return (App.config&&App.config.locale)||undefined}
-function money(v){
-  var cur=(App.config&&App.config.currency)||(App.ha.config&&App.ha.config.currency)||'USD';
-  try{return v||v===0?Number(v).toLocaleString(loc(),{style:'currency',currency:cur}):''}catch(e){return v||v===0?String(v):''}
-}
+function money(v){return v||v===0?Number(v).toLocaleString(undefined,{style:'currency',currency:window.HOUSE_CONFIG.currency}):''}
 function today(){var d=new Date();d.setHours(0,0,0,0);return d}
 function dayDiff(d){return Math.round((d-today())/864e5)}
 function note(msg,err){var n=$('invNote');n.textContent=msg||'';n.className=err?'err':'';clearTimeout(note.t);if(msg)note.t=setTimeout(function(){n.textContent=''},6000)}
@@ -49,7 +45,7 @@ function badges(it){
     if(it.serv){var nd=addMonths(it.serv,it.interval),sd=dayDiff(nd);
       if(sd<0)out.push(['Service overdue','bad']);
       else if(sd<=30)out.push(['Service due '+fmtD(nd.toISOString().slice(0,10)),'warn']);
-      else out.push(['Next service '+nd.toLocaleDateString(loc(),{month:'short',year:'numeric'}),'ok'])}
+      else out.push(['Next service '+nd.toLocaleDateString(undefined,{month:'short',year:'numeric'}),'ok'])}
     else out.push(['No service recorded','warn']);
   }else if(it.serv)out.push(['Serviced '+fmtD(it.serv),'']);
   return out;

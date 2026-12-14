@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#060b16"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Home"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon.svg"><title>Orbit Home</title><link rel="stylesheet" href="./style.css?v=1"><link rel="stylesheet" href="./orbit.css?v=1"></head><body>
+<aside>
+  <div class="brand" id="brand">HOME<span id="brandSub">DASHBOARD</span><svg width="39" height="42" viewBox="0 0 40 42" fill="none" stroke-linejoin="round" stroke-width="2.6" aria-hidden="true"><path stroke="#62f9f6" d="M3 30V15L20 3l17 12v15L20 40 10 34V19l10-7 10 7v10"/><path d="M17 30v-8l3-2 3 2v8l-3 2Z" stroke="#ad9fff"/></svg></div>
+  <nav aria-label="Dashboard">
+    <button data-view="house" aria-current="page"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span>House</span></button>
+    <button data-view="cameras"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M2 6H15V18H2Z M15 10 22 6V18L15 14Z"/></svg><span>Cameras</span></button>
+    <button data-view="contents"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M3 7 12 2 21 7V17L12 22 3 17Z M3 7 12 12 21 7M12 12V22M8 5 17 10"/></svg><span>Contents</span></button>
+    <button data-view="budget"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M3 6V19H21V6H3L17 2V6M21 10H15V15H21"/></svg><span>Budget</span></button>
+    <button data-view="energy"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span>Energy</span></button>
+    <button data-view="servers"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6h3M6 17h3"/></svg><span>Servers</span></button>
+    <button data-view="connect"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M8 3V8M16 3V8M5 8H19V11A7 7 0 0 1 5 11ZM12 18V22"/></svg><span>Connect</span></button>
+  </nav>
+  <div class="sidebar-note"><i></i><span>ORBIT · LOCAL<br><small>Home Assistant dashboard</small></span></div>
+</aside>
+<main>
+  <header>
+    <div class="hdr-title"><div class="eyebrow" id="eyebrow">DEMO DAYLIGHT</div><h1 id="title">The house, right now.</h1><p id="subtitle"></p></div>
+    <div class="mode"><button id="mode-badge" data-open="connect">Connect Home Assistant ↗</button><span id="clock"></span></div>
+  </header>
+
+  <section id="house" class="view">
+    <div class="ribbon"><span id="conditions"></span><button id="focus34" aria-pressed="false" aria-controls="house"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><span>Focus</span></button><button id="wall">Tablet mode</button></div>
+    <div id="roomStrip" hidden></div><div id="warning30" role="status"></div>
+    <p class="note" id="editHint" hidden>Drag each dot to its spot on the house, then tap Done editing.</p>
+    <div class="overview-grid">
+      <article class="scene card">
+        <div class="floorViewport"><div id="stage">
+          <div class="scene-tag"><span id="viewLabel">HOUSE VIEW</span><span id="scene-phase"></span></div>
+          <img id="day" src="./assets/roof.svg" alt="Illustrated example home" draggable="false">
+          <div id="night" aria-hidden="true"></div>
+          <div id="lit" aria-hidden="true"></div>
+          <div id="tint"></div>
+          <img draggable="false" id="floorLayer" src="./assets/plan.svg" alt="Example floor plan" aria-hidden="true">
+          <img draggable="false" id="roomLayer" src="./assets/labels.svg" alt="" aria-hidden="true">
+          <div id="areas"></div><div id="weatherFx"></div><div id="glows"></div>
+          <svg id="pvFlow" class="pvFlow" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" hidden>
+            <defs><path id="pvEdge" pathLength="1000" d="M600 540H1000V700H600Z"/></defs>
+            <use href="#pvEdge" stroke="#052a35" stroke-width="8" opacity=".72"/>
+            <use href="#pvEdge" stroke="#6bffdf" stroke-width="4"/>
+            <g class="pvSweep">
+              <use href="#pvEdge" stroke="#18ffda" stroke-width="13" opacity=".35" stroke-dasharray="130 370"/>
+              <use href="#pvEdge" stroke="#aeffef" stroke-width="7" stroke-dasharray="86 414" stroke-dashoffset="-44"/>
+              <use href="#pvEdge" stroke="#fff" stroke-width="9" stroke-dasharray="16 484" stroke-dashoffset="-114"/>
+            </g>
+          </svg>
+          <div id="pins"></div><div id="devices"></div>
+        </div>
+    </div>
+    <div class="floorBar"><button id="zones">Cameras</button>
+      <button type="button" id="floorToggle" aria-controls="stage" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h18v20H3zM3 12h7m0-9v13m0 3v2m5-11h6"/></svg><span id="floorAction">Floor plan view</span></button>
+      <button type="button" id="roomToggle" aria-pressed="true" hidden>Labels</button>
+      <button type="button" id="zoomPlan" aria-pressed="false" hidden>Zoom in</button>
+    </div>
+    <div class="toolbar">
+      <button id="live" class="toggle" aria-pressed="true">Live</button>
+      <button id="lights" class="toggle" aria-pressed="true">Simulate lights</button>
+      <button id="edit" class="toggle" aria-pressed="false" hidden>Edit layout</button>
+      <label for="scrub">Preview time</label>
+      <input id="scrub" type="range" min="0" max="1439" step="1" value="720">
+      <span id="scrubVal"></span>
+    </div>
+      </article>
+      <div class="cards"><div class="solar" id="solarStrip" hidden>
+          <div class="solar-now">
+            <div class="solar-sun" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 4 14h7l-1 9 10-14h-7Z"/></svg></div>
+            <div class="solar-main">
+              <div class="solar-label">SOLAR NOW</div>
+              <div class="solar-big" id="solarNow">–</div>
+              <div class="solar-bar" id="solarBarWrap" hidden><i id="solarBar"></i></div>
+              <small id="solarPct"></small>
+              <small id="solarPeak"></small>
+            </div>
+          </div>
+          <div class="solar-today">
+            <div class="solar-label">ENERGY TODAY</div>
+            <div class="solar-big" id="solarEnergy">–</div>
+            <small id="solarNote"></small>
+          </div>
+        </div>
+        
+        <article class="card stat sun"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M2 17H22M5 21H19M6 17A6 6 0 0 1 18 17M12 3V7M3 8 5 10M21 8 19 10"/></svg><div class="label" id="sunLabel">NEXT SUNSET</div><div class="reading" id="sunReading">–</div><p id="sunNote"></p></article>
+        <article class="card stat lights"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M9 17C9 14 5 14 5 9A7 7 0 1 1 19 9C19 14 15 14 15 17ZM10 21H14"/></svg><div class="label">LIGHTS ON</div><div class="reading" id="lightsReading">–</div><p id="lightsNote">Connect to view ↗</p></article>
+        <article class="card stat outside"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M10 14V5A3 3 0 0 1 16 5V14A5 5 0 1 1 10 14ZM13 10V18"/></svg><div class="label">OUTSIDE</div><div class="reading"><span id="outReading">–</span><small>°C</small></div><p id="outNote">Connect to view ↗</p></article>
+        <article class="card stat cams"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M2 6H15V18H2Z M15 10 22 6V18L15 14Z"/></svg><div class="label">CAMERAS</div><div class="reading" id="camCount">–</div><p id="camNote"></p></article>
+        <article class="card daylight">
+          <div class="dayhead"><h2>Daylight</h2><span id="caption"></span></div>
+          <div id="sunChart" class="chart"></div>
+          <div id="split"></div>
+        </article>
+      </div>
+    </div>
+
+    <article class="card" id="airCard" style="margin-top:20px" hidden>
+      <div class="heading"><div class="eyebrow">AIR / PURIFIER</div><h2 id="airTitle">Air purifier.</h2><p id="airSub" style="margin:0;font-size:13px"></p></div>
+      <div class="air-grid">
+        <div class="air-main"><div class="label" style="font:9px ui-monospace,monospace;letter-spacing:1px;color:var(--muted)">PM2.5</div><div class="reading" id="airPm">–</div><p id="airBand" style="font-size:12px;margin:0"></p></div>
+        <div id="airReadings" class="air-readings"></div>
+      </div>
+      <div id="airFilters"></div>
+      <p class="note" id="airNote">Bands: up to 12 µg/m³ good, up to 35 fair, up to 55 poor, above that very poor.</p>
+    </article>
+  </section>
+
+  <section id="contents" class="view" hidden>
+    <div class="section-intro"><div><div class="eyebrow">HOME &amp; CONTENTS / REGISTER</div><h2>Everything in the house.</h2></div><p>Appliances and belongings by room, with purchase details, warranty, service history, manuals and receipts.</p></div>
+    <div class="toolbar">
+      <button id="invAdd" type="button">Add item</button>
+      <input id="invSearch" type="search" placeholder="Search items" aria-label="Search items">
+      <button id="invExport" type="button">Export list (CSV)</button>
+      <span id="invNote" role="status" aria-live="polite"></span>
+    </div>
+    <div id="invStats" class="inv-stats"></div>
+    <div id="invChips" class="chips" role="group" aria-label="Categories"></div>
+    <div id="invList"></div>
+  </section>
+
+  <section id="budget" class="view" hidden>
+    <div class="budget-bar"><span class="mu"><span id="budgetAddr"></span></span><span><a id="budgetOpen" href="#" target="_blank" rel="noopener">Open in new tab</a> <button id="budgetReload" type="button">Reload</button></span></div>
+    <div id="budgetDown" class="card" hidden></div>
+    <iframe referrerpolicy="no-referrer" id="budgetFrame" class="budget-frame" title="Budget" hidden></iframe>
+  </section>
+
+  <section id="energy" class="view" hidden>
+ <article class="card"><div class="eyebrow">LIVE POWER</div><div id="flow30"></div><div class="monitor" id="costs"></div><p class="note" id="basis"></p></article>
+ <article class="card spaced"><div class="ribbon"><h2>Consumption history</h2><select id="period"><option value="1">24 hours</option><option value="7">7 days</option><option value="30">30 days</option></select></div><div id="history30"></div></article>
+ <button hidden id="powerBill">Review estimate in Bills</button><div class="mapping"></div></section>
+ <section id="servers" class="view" hidden><div id="metrics" class="monitor"></div><div class="mapping"></div></section>
+ <section id="cameras" class="view" hidden>
+ <article class="card"><div class="ribbon"><h2>Perimeter &amp; motion</h2><div id="modes"></div></div><div id="security"></div><div id="captures"></div></article>
+    <div class="section-intro"><div><div class="eyebrow">CAMERAS / ON DEMAND</div><h2>Pick a camera to watch.</h2></div><p>Battery cameras sleep to save power, so live view only starts when you choose one.</p></div>
+    <div class="cam-layout">
+      <article class="card viewer">
+        <div class="viewer-screen" id="viewer">
+          <video id="camVideo" autoplay muted playsinline hidden></video>
+          <img id="camImg" alt="Live camera view" hidden>
+          <div id="viewerMsg">Choose a camera.</div>
+        </div>
+        <div class="viewer-bar"><span id="camName"></span><span><button id="camSound" type="button" hidden>Sound off</button> <button id="camFull" type="button" hidden>Full screen</button> <button id="camStop" type="button" hidden>Stop</button></span></div>
+      </article>
+      <div class="cam-list" id="camList"></div>
+    </div>
+  </section>
+
+  <section id="connect" class="view" hidden><div id="settings30"></div>
+    <div class="section-intro"><div><div class="eyebrow">SETUP / HOME ASSISTANT</div><h2>Link the house.</h2></div><p>The token is sent to your chosen server for this session. Verify its address before connecting. Use this dashboard on your home network only.</p></div>
+    <article class="card">
+      <div class="eyebrow">STEP 1 / CONNECTION</div><h2>Home Assistant.</h2>
+      <form id="connForm" class="form" autocomplete="off">
+        <label>Server address<input id="haUrl" type="url" required placeholder="https://ha.example.com"></label>
+        <label>Long-lived access token<input id="haToken" type="password" required autocomplete="off" placeholder="Paste token"></label>
+        <div class="row"><button type="submit" id="connBtn">Connect</button><button type="button" id="discBtn" hidden>Disconnect</button><span id="connMsg" role="status" aria-live="polite"></span></div>
+      </form>
+      <p class="note">Create the token in Home Assistant: your profile page, Security tab, Long-lived access tokens, Create token.</p>
+    </article>
+    <article class="card" id="devCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 2 / DEVICES</div><h2>Choose what shows on the house.</h2>
+      <div class="form"><label>Search<input id="devSearch" type="search" placeholder="Filter by name"></label>
+      <label>Outside temperature<select id="outSel"><option value="">None</option></select></label>
+      <label>Air purifier<select id="airSel"><option value="">None</option></select></label></div>
+      <div id="devList" class="devlist"></div>
+      <p class="note">Tick a device to put it on the house, then use <b>Edit layout</b> on the House page to drag it into position. Layout is saved to your Home Assistant user, so every screen shows the same house.</p>
+    </article>
+    <article class="card" id="camCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 3 / CAMERAS</div><h2>Choose your cameras.</h2>
+      <div id="camPick" class="devlist"></div>
+      <p class="note">Select the streams you want on the Cameras page.</p>
+    </article>
+    <article class="card" id="solarCard" style="margin-top:20px" hidden>
+      <div class="eyebrow">STEP 4 / SOLAR</div><h2>Solar panels.</h2>
+      <div class="form">
+        <label>Solar power now<select id="solPower"><option value="">None</option></select></label>
+        <label>Solar energy today<select id="solEnergy"><option value="">None</option></select></label>
+        <label>Inverter size (kW)<input id="solMax" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 5"></label>
+      </div>
+      <p class="note" id="solarDetected" hidden>These sensors were picked automatically. Change them here if they are wrong.</p>
+      <p class="note">Choose inverter output in W, kW or MW. The panel outline follows live production, even during a time preview. Energy today is refreshed every 5 minutes between 5 am and 7 pm, then holds the day total. Change the times in <code>config.js</code>. The inverter size sets the gauge on the House page.</p>
+    </article>
+    <article class="card" id="budgetCard" style="margin-top:20px">
+      <div class="eyebrow">STEP 5 / BUDGET</div><h2>Budget server.</h2>
+      <div class="form">
+        <label>Budget server address<input id="budgetUrl" type="url" placeholder="https://budget.example.com"></label>
+        <div class="row"><button id="budgetSave" type="button">Save</button><span id="budgetMsg" role="status" aria-live="polite"></span></div>
+      </div>
+      <p class="note">Optional. Enter a trusted budget app URL that allows embedding. Leave blank to disable.</p>
+    </article>
+  </section>
+
+  <footer><span id="data-time"></span><span>ORBIT HOME</span></footer>
+</main><dialog id="room30"><div class="ribbon"><h2 id="roomName"></h2><button id="closeRoom">Close</button></div><div id="roomData"></div><p role="status" id="roomStatus"></p></dialog>
+<button hidden id="idle"></button>
+
+<dialog id="itemDlg" aria-labelledby="dlgTitle" autofocus tabindex="-1">
+  <form id="itemForm" autocomplete="off">
+    <div class="eyebrow">HOME &amp; CONTENTS</div><h2 id="dlgTitle">Item</h2>
+    <div class="fgrid">
+      <label class="wide">Name<input id="f_name" required placeholder="e.g. Dishwasher"></label>
+      <label>Category<input id="f_cat" list="catList" placeholder="e.g. Kitchen"></label><datalist id="catList"></datalist>
+      <label>Brand<input id="f_brand"></label>
+      <label>Model<input id="f_model"></label>
+      <label>Serial number<input id="f_serial"></label>
+      <label>Purchase date<input id="f_pdate" type="date"></label>
+      <label>Price<input id="f_price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Bought from<input id="f_store"></label>
+      <label>Warranty ends<input id="f_wend" type="date"></label>
+      <label class="wide">Manual link<input id="f_manual" type="url" placeholder="https://… (link to the manual online)"></label>
+      <label>Last serviced<input id="f_serv" type="date"></label>
+      <label>Service every (mo)<input id="f_int" type="number" min="1" max="120" inputmode="numeric" placeholder="If applicable"></label>
+      <label class="wide">Notes<textarea id="f_notes" rows="2"></textarea></label>
+    </div>
+    <div class="eyebrow" style="margin-top:22px">RECEIPTS &amp; PHOTOS</div>
+    <div class="row" style="margin:10px 0">
+      <label class="btn" id="scanLbl">Scan receipt<input id="scanIn" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="btn" id="addLbl">Add photos<input id="addIn" type="file" accept="image/*" multiple hidden></label>
+      <select id="attType" aria-label="Type of photo"><option>Receipt</option><option>Manual page</option><option>Serial label</option><option>Other</option></select>
+      <label class="chk"><input id="attEnh" type="checkbox" checked> Clean up as a document</label>
+    </div>
+    <p class="note" id="attNote" style="margin:0 0 8px"></p>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="row dlg-actions">
+      <button type="submit" id="itemSave">Save</button>
+      <button type="button" id="itemCancel">Cancel</button>
+      <button type="button" id="itemDelete" class="danger" hidden>Delete item</button>
+    </div>
+  </form>
+</dialog>
+<script src="./config.js?v=1"></script><script src="./app.js?v=1"></script><script src="./contents.js?v=1"></script><script src="./solar.js?v=1"></script><script src="./budget.js?v=1"></script>
+<script src="./floor.js?v=1"></script><script src="./dashboard.js?v=1"></script><script src="./orbit.js?v=1"></script></body></html>
