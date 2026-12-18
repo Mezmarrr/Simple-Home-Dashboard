@@ -252,4 +252,3 @@ A.onDisconnected.push(()=>{historyToken++;$('captures').replaceChildren();$('his
 $('floorToggle').addEventListener('click',roomLights);
 setup();clock();redraw()
 })();
-

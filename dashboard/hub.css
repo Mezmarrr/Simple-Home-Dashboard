@@ -1,0 +1,76 @@
+#hTabs{display:flex;gap:5px;overflow:auto;background:#111e33;padding:10px}
+#calendar #hTabs button{border:0;color:#ccd9e9;flex:1;min-height:42px}
+#calendar #hTabs button[aria-pressed=true]{background:#77e9df;color:#122238}
+#calendar.board>.cbar,#calendar.board>#cGrid,#calendar.board>#cStatus,#calendar:not(.board)>#hBody,#calendar:not(.board)>#hStatus{display:none}
+#hStatus{font-size:12px;color:var(--sub);padding:10px 18px 0}
+#hBody{padding:16px;display:grid;gap:15px}
+#calendar .hHero{background:radial-gradient(ellipse at 95% 8%,#a5f6ec88,transparent 46%),linear-gradient(112deg,#192648,#4f5489);border-radius:19px;color:white;padding:clamp(18px,3vw,40px)}
+#calendar .hHero h2{font-size:clamp(30px,3.4vw,54px);margin:6px 0}
+#calendar .hHero p,#calendar .hHero small{color:#defafa;letter-spacing:.7px;margin:10px 0 0}
+#hBody .hGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;align-items:start}
+#hBody .hPanel{min-width:0;border:1px solid var(--rule);border-top:5px solid var(--person,var(--wash));border-radius:17px;padding:16px;overflow-wrap:anywhere}
+#hBody h3{margin:0 0 14px;font-size:19px;letter-spacing:-.5px}
+#hBody .hRow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#hBody .hPanel .hRow{padding:10px 6px;border-top:1px solid var(--rule);margin:6px 0}
+#hBody .hRow>div{flex:1;min-width:110px}
+#hBody .hRow small{margin-left:auto}
+#hBody small,#hBody p{display:block;color:var(--sub)}
+#calendar .hPrimary{background:var(--ink);color:var(--paper)}
+#calendar button.hText{padding:0;border:0;text-align:left;overflow-wrap:anywhere;font-size:15px}
+#calendar .hCheck{font-size:22px;border-radius:100%;height:39px;width:39px;padding:0}
+#calendar .hDone .hText{text-decoration:line-through;opacity:.6}
+#calendar .hDone .hCheck{background:#acead5;color:#103a31}
+#calendar .hLate,#hError{color:#c44455}
+#calendar progress{width:100%;accent-color:#379580}
+#calendar .hPlan .hRow{display:grid;grid-template-columns:minmax(62px,.7fr) repeat(3,minmax(0,1fr));padding:8px;border-bottom:1px solid var(--rule);font-size:13px}
+#calendar .hCurrent{background:var(--wash);border-radius:10px}
+#calendar .hMeal,#calendar .hBlank{width:100%;min-height:49px;overflow-wrap:anywhere;margin:5px 0}
+#calendar .hMeal{background:#bceae2;color:#18372e}
+#calendar .hBlank{border-style:dashed;color:var(--sub)}
+#calendar #hForm{display:grid;gap:14px}
+#calendar #hDialog{color:var(--ink)}
+#hBody button:disabled{opacity:.45}
+#calendar #hBody .hText:disabled{opacity:.7}
+#cPhotoMsg{font-size:14px}
+@media(max-width:650px){#hBody{padding:10px}#calendar .hPlan .hRow{gap:3px;padding:6px 0;font-size:11px}#calendar .hPlan button{padding:4px;font-size:11px}#hTabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+
+/* Ambient photo frame */
+#cSleep[hidden]{display:none!important}
+body #cSleep{
+ position:fixed;inset:0;isolation:isolate;overflow:hidden;display:grid;place-items:end start;
+ padding:0;margin:0;border:0;border-radius:0;cursor:default;
+ background:radial-gradient(ellipse at 80% 0%,#5a889c,transparent 68%),linear-gradient(145deg,#282642,#07121d);
+ color:#fff;text-align:left;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+}
+#cSleep:before,#cSleep:after{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background-image:var(--slide0,none);background-size:cover;background-position:center;
+ opacity:0;transition:opacity 0.85s ease-in-out;
+}
+#cSleep:after{background-image:var(--slide1,none);z-index:-1}
+#cSleep.hasPhoto:before,#cSleep.second:after{opacity:1}
+#cSleep:not(.hasPhoto):before,#cSleep:not(.hasPhoto):after{transition:none}
+body #cSleep>span{
+ display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 2vw;
+ width:100%;padding:17vh max(4.4vw,env(safe-area-inset-right)) max(6vh,env(safe-area-inset-bottom)) max(4.4vw,env(safe-area-inset-left));
+ background:linear-gradient(0deg,#020812b8,rgba(3,8,18,.38) 48%,transparent);
+ text-shadow:0 2px 12px #0005;border-radius:0;font:400 clamp(15px,1.5vw,32px)/1.35 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+}
+body #cSleep #cClock{
+ grid-column:1/-1;font:200 clamp(62px,min(9vw,17vh),220px)/1.08 "Segoe UI Light","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:-.065em;margin-left:-.055em;
+}
+#cSleep #cLong{letter-spacing:.01em;margin-top:.45em}
+#cSleep #cWeather{text-align:right;text-transform:capitalize;font-weight:450}
+#cSleep #cPhotoMsg{grid-column:1/-1;font-size:13px;opacity:.82}
+#cSleep #cPhotoMsg:empty{display:none}
+@media(orientation:portrait),(max-width:550px){
+ body #cSleep>span{grid-template-columns:1fr;gap:.3em;padding-bottom:max(8vh,env(safe-area-inset-bottom))}
+ #cSleep #cWeather{text-align:left;font-size:.95em;opacity:.9}
+ body #cSleep #cClock{font-size:16vw}
+}
+@media(prefers-reduced-motion:reduce){#cSleep:before,#cSleep:after{transition:none}}
+
+body #cSleep:fullscreen{width:100vw;height:100vh;max-width:none;max-height:none}
+
+body #cSleep::before,body #cSleep::after{content:none}body #cSleep>span{position:relative;z-index:1;pointer-events:none}
