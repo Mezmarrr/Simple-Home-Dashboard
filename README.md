@@ -2,6 +2,16 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
+## Try Pine House in your browser
+
+**[Open the standalone demo file](docs/index.html)** and click **Download raw file** in GitHub’s file toolbar. Open the downloaded HTML in a modern browser. If you already downloaded this repository, double-click `docs/index.html`. No sign-in, install or server required.
+
+1. Choose **Try a light** and toggle the lounge light. Switch to the roof to see the solar outline.
+2. Open **Explore Family → Chores**. Complete a task, then spend stars in **Rewards**. Try adding an event or editing a meal.
+3. Select **Slideshow** to see animated landscape illustrations. Tap to return.
+
+The people, devices, camera illustrations and numbers are fictional. The budget is an example calculator. Changes stay in memory and reset when you refresh. The demo is independent of the installed dashboard. To host the demo on GitHub Pages, select the `main` branch and `/docs` folder as the publishing source.
+
 ![Illustrated roof with a solar array](dashboard/assets/roof.svg)
 
 ## Before you start
