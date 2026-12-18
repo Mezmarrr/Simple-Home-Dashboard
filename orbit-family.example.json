@@ -1,0 +1,8 @@
+{
+  "members": ["REPLACE_MEMBER_1", "REPLACE_MEMBER_2"],
+  "immich": {
+    "url": "https://REPLACE_IMMICH_HOST.example.com",
+    "album": "REPLACE_ALBUM_UUID",
+    "key": "REPLACE_IMMICH_API_KEY"
+  }
+}

@@ -4,12 +4,19 @@ A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch bet
 
 ![Illustrated roof with a solar array](dashboard/assets/roof.svg)
 
+## Before you start
+
+**Replace the example settings with your own values on the installed copy.** The house and room drawings are fictional. No account, server, calendar, photo album, token or family roster is bundled. Keep your working installation separate from the Git checkout.
+
+- **Dashboard only** includes the interactive house, device controls, cameras, energy, server sensors, inventory, optional budget frame and family calendar.
+- **With Family Hub** adds a shared morning briefing, chores, star rewards, a weekly meal planner, shopping and an optional Immich photo frame. Follow the additional setup below.
+
 ## Install
 
 **Upgrading from Simple Home Dashboard?** Install Orbit alongside the previous version. The source folder changed from `public` to `dashboard`. Keep `www/house` as a fallback and update your dashboard link to `/local/orbit/index.html` after testing. Orbit uses separate storage keys. Reassign your sensors and rooms in Connect. Existing inventory and layouts are not imported automatically.
 
 
-[Download the repository as a ZIP](https://github.com/Mezmarrr/Simple-Home-Dashboard/archive/refs/heads/main.zip) and extract it. You need an existing Home Assistant instance and permission to copy files to its configuration directory. The dashboard is a static site with no build step.
+Choose **Code → Download ZIP** on GitHub and extract it. You need an existing Home Assistant instance and permission to copy files to its configuration directory. The dashboard is a static site with no build step.
 
 1. Find the directory containing `configuration.yaml`. For Home Assistant Container, use the host folder mapped to `/config`.
 2. Copy the **dashboard** folder into **www** inside that directory. Rename the copy to **orbit**. Create **www** if needed. The resulting file should be `www/orbit/index.html`.
@@ -20,10 +27,40 @@ A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch bet
 Alternatively, replace step 2 with this command from the extracted directory on a machine with Python 3 and access to the configuration folder.
 
 ```sh
-python3 install.py /path/to/home-assistant-config
+python3 install.py /path/to/home-assistant-config --family
 ```
 
+Replace `/path/to/home-assistant-config` with the folder containing your own `configuration.yaml`. Omit `--family` for the dashboard alone. The command copies files. Complete the settings and restart steps below for Family Hub.
+
 The installer refuses to replace an existing installation. For upgrades, back up the installed folder and copy the new files manually, merging your custom settings and assets. Refresh the browser cache.
+
+## Set up Family Hub
+
+Use this integration only on a trusted household instance. **Every authenticated Home Assistant user can read and modify the board and request photos from the selected album.** There is no parental approval or per-user separation.
+
+1. If you used `--family`, proceed to step 2. For a manual install, copy `custom_components/family_hub` into your Home Assistant configuration directory under `custom_components/family_hub`. Copy `orbit-family.example.json` to `orbit-family.json` beside `configuration.yaml`, outside `www`.
+2. Open that private JSON file. **Replace every member placeholder** with a unique short name. Add or remove entries as needed. Chores and star balances use those labels, so keep them stable. The board stays disabled until you replace the labels.
+3. **Without Immich**, replace the entire `immich` object with `null`. With Immich, replace the three values below. Do not store the file or key in the repository or the dashboard folder.
+4. Make the file readable by the Home Assistant service account. The installer creates it with owner-only permissions. Set ownership appropriately if you ran the installer as another user. Protect backups too.
+5. Add this top-level entry once in `configuration.yaml`, validate your configuration and restart Home Assistant.
+
+```yaml
+family_hub:
+```
+
+| Placeholder | Your value |
+|---|---|
+| `REPLACE_IMMICH_HOST` | Replace the whole URL with your trusted Immich server origin, including scheme and port if needed. Prefer HTTPS. Leave off `/api`. |
+| `REPLACE_ALBUM_UUID` | The album ID from your signed-in album page. Use an album intended for everyone on the display. |
+| `REPLACE_IMMICH_API_KEY` | Your restricted key with `album.read`, `asset.read` and `asset.view`. Prefer an account with access only to the intended photos. |
+
+After connecting, open **Family → Today**. Look for **Shared household • Synced**. Create a chore and check it on a second screen. The board refreshes every five seconds while visible. If another screen saved first, review its changes and retry. Completing a chore earns stars. Redeeming spends them. Clearing completed tasks preserves stars. The meal plan starts Monday. The briefing includes all calendars available to the connected user.
+
+Choose **Start slideshow** or leave Family idle for two minutes. The photo frame uses a 10-second cadence with 2.5-second crossfades, slides and zoom fades. The clock and weather remain stationary. Reduced motion disables animation. Without an album it shows the clock and weather. Tap to return. If photos fail, check album access, key permissions and connectivity from the Home Assistant host. The board lives in Home Assistant storage and is independent of the web files.
+
+### Upgrade from a previous Orbit release
+
+Back up the installation. Replace the dashboard files, keeping your own drawings and merging your existing settings into the new `config.js`, including the new `window.familyPlanner` defaults. Follow the manual steps above to add Family Hub. For an existing Family Hub, back up its component and private settings, replace only the component code and retain the local JSON and Home Assistant storage. Restart, then hard-refresh the dashboard or change your iframe query string to `?v=364`.
 
 ## Try it offline
 
@@ -59,3 +96,9 @@ Before contributing, inspect the staged files and diff. Ignore rules do not prot
 Run `cd dashboard && node ../smoke.cjs` with Node.js 20 or newer for a simulated DOM startup and navigation check. No npm packages are required. Test camera playback and entity control separately against your own server.
 
 Released under the MIT License.
+
+## Family calendar
+
+Open **Family → Calendar** after connecting. The dashboard finds Home Assistant calendar entities automatically. Tap a calendar name to filter, a date to see its schedule or an event for details. Month and week begin on Monday. Agenda shows the next 14 days from the selected date. All-day end dates in the form are inclusive. Times use your browser time zone.
+
+Event changes go to the source calendar. Editing and deleting require a supported calendar and an event ID. Manage repeating events in the source calendar. Filters are saved in the current browser. The calendar refreshes once a minute while visible. No family accounts or external screen saver images are configured in this edition.

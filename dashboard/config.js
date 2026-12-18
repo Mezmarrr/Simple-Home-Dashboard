@@ -13,3 +13,8 @@ window.HOUSE_CONFIG = {
     ['Studio', 980, 560, 380, 260]
   ]
 };
+
+// Replace these display defaults on your installed copy only.
+// Leave weather empty to discover a weather entity. Set idle to 0 to disable.
+// Member labels and Immich settings belong in orbit-family.json outside www.
+window.familyPlanner = {idle: 120, weather: ''};

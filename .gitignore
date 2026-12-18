@@ -23,3 +23,12 @@ private/
 www/
 .storage/
 backups/
+orbit-family.json
+.family_photos.json
+*.secret.*
+*.bak.*
+*.log.*
+*.mp4
+*.mov
+*.avif
+*.sqlite3
