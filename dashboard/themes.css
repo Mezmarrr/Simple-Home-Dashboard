@@ -1,0 +1,332 @@
+#palette44{display:inline-flex;align-items:center;gap:8px;border-radius:22px;padding:7px 13px;color:var(--text);border:1px solid var(--line);background:var(--panel);font:600 13px system-ui;cursor:pointer}
+#palette44:before{content:"";width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--sage) 33%,var(--gold) 33% 66%,var(--muted) 66%)}
+#looks44{width:min(610px,94vw);max-height:90dvh;padding:clamp(14px,3vw,28px);border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--text);overflow:auto;box-shadow:0 28px 100px #0005}
+#looks44::backdrop{background:#090d194d}
+#looks44 h2{font-size:24px;margin:0}
+#looks44 p{color:var(--muted);margin:8px 0 18px;font-size:14px}
+#looks44 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#looks44 .samples button{position:relative;display:block;text-align:left;border-radius:16px;padding:8px;background:var(--paper);color:var(--type);border:2px solid transparent;cursor:pointer}
+#looks44 .samples button[aria-pressed=true]{border-color:var(--pop);box-shadow:0 0 0 1px var(--text)}
+#looks44 [aria-pressed=true]:after{content:'✓';position:absolute;right:6px;top:6px;background:var(--pop);color:var(--paper);width:22px;line-height:22px;text-align:center;border-radius:50%}
+#looks44 .mini{display:grid;grid-template-columns:20% 1fr 30%;grid-template-rows:2fr 1fr;gap:4px;height:76px;margin-bottom:10px}
+#looks44 i{display:block;background:var(--tile);border-radius:7px}
+#looks44 i:first-child{grid-row:span 2;background:linear-gradient(var(--pop),var(--pop)) center 22%/65% 6px no-repeat,var(--tile)}
+#looks44 i:nth-child(2){grid-column:span 2;background:radial-gradient(ellipse at 70% 120%,var(--pop),transparent 80%),var(--tile)}
+#looks44 i:last-child{background:radial-gradient(circle,var(--pop) 20%,transparent 22%),var(--tile)}
+#looks44 strong,#looks44 small{display:block;margin:3px;font-family:system-ui;letter-spacing:0;text-transform:none;color:inherit}
+#looks44 strong{font-size:15px}#looks44 small{font-size:11px}
+#looks44 footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#looks44 footer button{padding:11px 18px;border-radius:26px;background:var(--panel2);color:var(--text);border:1px solid var(--line);cursor:pointer}
+#looks44 footer .save44{background:var(--sage);color:var(--bg)}
+@media(max-width:540px){#looks44 .samples{grid-template-columns:1fr 1fr}#looks44 .mini{height:46px}}
+html[data-look]:not([data-look=orbit]) body{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--sage) 11%,transparent),transparent 52%),var(--bg);background-attachment:fixed;color:var(--text)}
+html[data-look=reef] body{background:linear-gradient(#65eec309 1px,transparent 1px),linear-gradient(90deg,#65eec309 1px,transparent 1px),radial-gradient(ellipse at top,#103f36,transparent 65%),var(--bg);background-size:44px 44px,44px 44px,auto,auto}
+html[data-look]:not([data-look=orbit]) :is(.card,.card.scene,.jf33){border-radius:var(--curve);box-shadow:0 6px 22px #0000000a;border-color:var(--line)}
+html[data-look]:not([data-look=orbit]) aside{background:var(--panel);border-color:var(--line);box-shadow:none}
+html[data-look]:not([data-look=orbit]) nav button[aria-current=page]{background:var(--sage);color:var(--bg);border-color:transparent;border-radius:var(--curve)}
+html[data-look]:not([data-look=orbit]) .scene-tag span{color:#fff}
+html:is([data-look=ember],[data-look=dune]) main>header h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+html[data-look=reef] .card.scene{box-shadow:0 0 32px #39f6ba1c}
+html[data-look=iris] .card{background:linear-gradient(145deg,#302547,#19182d)}
+
+html[data-look]{
+ --action:var(--sage);--onaction:var(--bg);--soft:color-mix(in srgb,var(--action) 12%,var(--panel));
+ --corner:var(--curve,18px);--control:12px;--display:inherit;--gap45:16px;--depth:0 8px 28px #0000000b;
+}
+html[data-look=dune]{--action:#ffb465;--onaction:#341d0c;--sage:#a44913;--soft:#ffebd5;--display:Georgia,serif;--control:28px;--depth:0 10px 32px #7546210d}
+html[data-look=ember]{--display:Georgia,serif;--control:24px;--gap45:10px;--depth:0 1px 0 #ffffff0a}
+html[data-look=pearl]{--control:22px;--gap45:20px}
+html[data-look=reef]{--control:8px;--gap45:12px;--depth:inset 0 1px 0 #ffffff0b}
+html[data-look=iris]{--control:18px;--gap45:20px;--depth:0 14px 32px #06022240}
+html[data-look]:not([data-look=orbit]) {
+ & main>header{align-items:center;margin:0 0 18px;gap:16px}
+ & main>header h1,& main .view h2,& main .view h3{font-family:var(--display);letter-spacing:-.032em}
+ & main .mode{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+ & main #clock{font-size:clamp(16px,1.55vw,24px);letter-spacing:-.03em}
+ & main #palette44,& main #mode-badge{border-radius:var(--control);padding:8px 14px;background:var(--panel);color:var(--text);border-color:var(--line)}
+ & main #mode-badge.online:before{background:var(--sage);box-shadow:none}
+ & main .view{accent-color:var(--sage)}
+ & main :is(.card,.jf33,.m31grid article,.jfitem,.m31stats div,.jfnums div,#solarStrip,#calendar){border-radius:var(--corner);box-shadow:var(--depth)}
+ & main :is(.cards,.overview-grid,.m31grid,.jfnums,.air-grid){gap:var(--gap45)}
+ & main .cards .stat{background:var(--panel);border:1px solid var(--line);min-width:0}
+ & main .stat:before{display:none}
+ & main #solarStrip{background:linear-gradient(120deg,var(--soft),var(--panel));border-color:var(--line)}
+ & main .solar-sun{background:var(--action);color:var(--onaction)}
+ & main #house>.ribbon{align-items:center;padding:0 0 14px}
+ & main :is(#calendar,#hDialog){--ink:var(--text);--paper:var(--panel);--rule:var(--line);--wash:var(--soft);--sub:var(--muted);--now:var(--sage);background:var(--paper);color:var(--ink)}
+ & :is(main .view,dialog:not(#looks44)) :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){background:var(--panel2);color:var(--text);border-color:var(--line);border-radius:var(--control);color-scheme:inherit}
+ & :is(main .view,dialog:not(#looks44)) :is(input,textarea)::placeholder{color:var(--muted)}
+ & :is(main .view,dialog:not(#looks44)) :is(button,.btn):not(:is(#stage *,#pins *,#devices *,#areas *,#cGrid *,#cPeople *,.event,.danger,#cDelete,.thumb *,#hBody .event)){
+ border-radius:var(--control);background:var(--panel2);color:var(--text);border-color:var(--line);box-shadow:none;
+ &:hover{background:var(--soft);border-color:var(--sage)}
+ &:is(.primary,.hot,.active,.selected,[aria-selected=true],[aria-pressed=true],#cSave,#cNew,#cAdd,#floorToggle,[type=submit]){background:var(--action);color:var(--onaction);border-color:transparent}
+ }
+ & main :is(.stat .label,.solar-label,.eyebrow){color:var(--muted)}
+ & main #calendar :is(.event,#cPeople button){color:#222839}
+ & aside nav button[aria-current=page],& #looks44 footer .save44{background:var(--action);color:var(--onaction);border-radius:var(--control);box-shadow:none}
+ & aside nav button svg{filter:none}
+ & aside nav button:hover:not([aria-current]){background:var(--soft);color:var(--text)}
+ & :focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+}
+html[data-look=dune] body{background:linear-gradient(130deg,#f7f2ea,#efe6d9 60%,#f8ecdd)}
+html[data-look=dune] main .cards .stat{border:0}
+html[data-look=dune] main #solarStrip{background:#30241c;color:#fff6ed;--text:#fff6ed;--muted:#eed2b5;--sage:#ffc488;--gold:#ffbf7c;--blue:#ffbf7c;--line:#614936}
+html[data-look=dune] main .cards .stat .reading{font-weight:500}
+html[data-look=pearl] main .cards .stat{background:linear-gradient(150deg,#fff,#e8eaf2);border:1px solid #ffffff}
+html[data-look=pearl] main .stat .label{font-family:inherit;letter-spacing:0;text-transform:capitalize;font-size:14px}
+html[data-look=ember] main>header h1{font-size:clamp(30px,3vw,54px)}
+html[data-look=ember] main .cards .stat{border:0;background:linear-gradient(145deg,#2b231e,#1a1817)}
+html[data-look=ember] main #house .scene{box-shadow:0 6px 40px #eb84181a;outline:1px solid #ffb16a38}
+html[data-look=reef] main .reading,html[data-look=reef] main #clock{font-family:ui-monospace,monospace;font-weight:500}
+html[data-look=reef] main .cards .stat{border-top:2px solid var(--sage)}
+html[data-look=iris] main .cards .stat{background:radial-gradient(ellipse at 100% 0%,#60478866,transparent 70%),var(--panel)}
+@media(min-width:901px){
+ html:is([data-look=pearl],[data-look=reef]) body aside{width:96px;padding:22px 8px;align-items:center;overflow-y:auto}
+ html:is([data-look=pearl],[data-look=reef]) aside .brand{font-size:0;padding:0;width:42px;height:42px;flex:none}
+ html:is([data-look=pearl],[data-look=reef]) aside :is(.brand span,.sidebar-note){display:none}
+ html:is([data-look=pearl],[data-look=reef]) aside nav{width:100%;margin:20px 0;display:grid;gap:5px}
+ html:is([data-look=pearl],[data-look=reef]) aside nav button{flex-direction:column;justify-content:center;gap:5px;font-size:11px;min-height:56px;padding:6px 0}
+ html:is([data-look=pearl],[data-look=reef]) body main{margin-left:96px;padding:26px 3vw}
+ html[data-look=iris] body aside{inset:18px 18px 18px auto;width:174px;border:1px solid var(--line);border-radius:28px;padding:22px 12px;overflow-y:auto}
+ html[data-look=iris] body main{margin:0 194px 0 0;padding:30px 3vw}
+ html[data-look=iris] aside nav{margin:22px 0}
+ html:is([data-look=dune],[data-look=ember]) body aside{position:relative;inset:auto;width:auto;height:auto;flex-direction:row;align-items:center;gap:18px;padding:10px 2vw;border:0;overflow:visible;background:transparent;max-width:2100px;margin:auto}
+ html:is([data-look=dune],[data-look=ember]) aside .sidebar-note{display:none}
+ html:is([data-look=dune],[data-look=ember]) aside .brand{flex-shrink:0;font-size:16px}
+ html:is([data-look=dune],[data-look=ember]) aside nav{display:flex;align-items:center;justify-content:space-evenly;gap:3px;margin:auto;background:var(--panel);padding:5px;border-radius:40px;border:1px solid var(--line)}
+ html:is([data-look=dune],[data-look=ember]) aside nav button{font-size:13px;min-height:38px;gap:6px;padding:8px clamp(8px,1vw,20px);border-radius:30px;white-space:nowrap}
+ html:is([data-look=dune],[data-look=ember]) aside nav button svg{width:16px;height:16px}
+ html:is([data-look=dune],[data-look=ember]) body main{margin:0 auto;max-width:2100px;padding:18px 3vw 44px}
+ html[data-look=ember] body aside{border-bottom:1px solid var(--line)}
+ html[data-look=ember] aside nav{background:transparent;border:0}
+}
+@media(min-width:901px) and (max-width:1440px){
+ html:is([data-look=dune],[data-look=ember]) aside nav button svg{display:none}
+ html:is([data-look=dune],[data-look=ember]) aside nav button{padding:7px .9vw;font-size:12px}
+ html:is([data-look=dune],[data-look=ember]) body aside .brand{display:none}
+}
+@media(min-width:1140px){
+ html:is([data-look=pearl],[data-look=dune]) #house:not(.focus34){
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,415px);gap:14px var(--gap45);align-items:start;
+ & > *{grid-column:1/-1;min-width:0}
+ & .overview-grid{display:contents}
+ & .scene{grid-column:1;grid-row:5/span 3}
+ & .cards{grid-column:1/-1;grid-row:8;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+ & .cards #solarStrip{grid-column:span 2;grid-row:2}
+ & .cards .daylight{grid-column:span 2;grid-row:2}
+ & #airCard{grid-row:9}
+ & .ribbon{grid-row:1;padding:0}
+ & #roomStrip{grid-row:2}
+ & #warning30{grid-row:3}
+ grid-template-rows:auto auto auto auto auto auto 1fr auto auto;
+ row-gap:0;
+ }
+ html[data-look=dune] #house:not(.focus34){
+ grid-template-columns:clamp(300px,23vw,410px) minmax(0,1fr);
+ & .scene{grid-column:2}
+
+ }
+ html[data-look=reef] #house:not(.focus34) .overview-grid{grid-template-columns:minmax(350px,30%) minmax(0,1fr)}
+ html[data-look=reef] #house:not(.focus34) .scene{grid-column:2;grid-row:1}
+ html[data-look=reef] #house:not(.focus34) .cards{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-look=reef] #house:not(.focus34) #solarStrip{order:2}
+ html[data-look=reef] #house:not(.focus34) .daylight{order:3}
+ html[data-look=ember] #house:not(.focus34) .overview-grid{grid-template-columns:minmax(0,2.15fr) minmax(330px,1fr)}
+ html[data-look=ember] #house:not(.focus34) .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-look=ember] #house:not(.focus34) .daylight{order:-1}
+ html[data-look=iris] #house:not(.focus34) .overview-grid{grid-template-columns:1fr}
+ html[data-look=iris] #house:not(.focus34) .cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-row:1}
+ html[data-look=iris] #house:not(.focus34) .cards .daylight{grid-column:3/5;grid-row:2}
+ html[data-look=iris] #house:not(.focus34) #solarStrip{grid-column:1/3;grid-row:2}
+}
+@media(max-width:1139px){
+ html[data-look]:not([data-look=orbit]) #house:not(.focus34) .overview-grid{grid-template-columns:1fr}
+ html[data-look]:not([data-look=orbit]) #house .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-look]:not([data-look=orbit]) main>header{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ html[data-look]:not([data-look=orbit]) main .mode{gap:6px;width:auto}
+}
+@media(max-width:900px){
+ html[data-look]:not([data-look=orbit]) body aside nav:has([data-view=house]){display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+ html[data-look]:not([data-look=orbit]) body aside nav button{padding:4px 0;min-height:46px;gap:4px}
+ html[data-look]:not([data-look=orbit]) body aside nav button[aria-current=page]{border-radius:14px}
+ html[data-look]:not([data-look=orbit]){--gap45:10px}
+ html:is([data-look=dune],[data-look=pearl]) #house:not(.focus34){display:flex;flex-direction:column}
+ html:is([data-look=dune],[data-look=pearl]) #house:not(.focus34) .overview-grid{display:contents}
+ html:is([data-look=dune],[data-look=pearl]) #house:not(.focus34) .scene{order:-1;margin-bottom:12px}
+ html[data-look=iris] #house .cards{order:-1}
+ html[data-look=reef] #house .cards .daylight{order:-1}
+}
+@media(max-width:640px){
+ html[data-look]:not([data-look=orbit]) body aside nav:has([data-view=house]){grid-template-columns:repeat(5,minmax(0,1fr))}
+ html[data-look]:not([data-look=orbit]) main .mode{width:100%;justify-content:space-between}
+ html[data-look]:not([data-look=orbit]) main :is(#palette44,#mode-badge){padding:7px 10px;font-size:12px}
+}
+
+@media(min-width:1140px){
+html:is([data-look=dune],[data-look=pearl]) #house:not(.focus34) .side45{grid-column:2;grid-row:5;min-width:0;margin-bottom:14px}
+html[data-look=dune] #house:not(.focus34) .side45{grid-column:1}
+html:is([data-look=dune],[data-look=pearl]) #house:not(.focus34) .cards #solarStrip{grid-column:1/-1;grid-row:2}
+}
+#looks44 .samples [data-id=dune] i:first-child,#looks44 .samples [data-id=ember] i:first-child{grid-column:1/-1;grid-row:1;background:var(--tile)}
+#looks44 .samples :is([data-id=dune],[data-id=ember]) .mini{grid-template-rows:13px 1fr;grid-template-columns:1fr 1fr 1fr}
+#looks44 .samples :is([data-id=dune],[data-id=ember]) i:last-child{display:none}
+#looks44 .samples [data-id=dune] i:nth-child(3){grid-column:1;grid-row:2}
+#looks44 .samples [data-id=dune] i:nth-child(2){grid-column:2/4}
+#looks44 .samples [data-id=iris] .mini{transform:rotate(180deg)}
+#looks44 .samples [data-id=reef] .mini{grid-template-columns:14% 30% 1fr}
+#looks44 .samples [data-id=reef] i:nth-child(2){grid-column:3;grid-row:1/3}
+#looks44 .samples [data-id=pearl] .mini{grid-template-columns:12% 1fr 25%}
+#looks44 .samples [data-id=pearl] i:nth-child(2){grid-column:2;grid-row:1/3}
+
+html[data-look]:not([data-look=orbit]) body aside nav button:last-child{margin-top:0}
+html[data-look]:not([data-look=orbit]) main #calendar #hTabs{background:var(--panel2);padding:8px;gap:6px}
+html[data-look]:not([data-look=orbit]) main #calendar #hTabs button{color:var(--text);background:var(--panel);border-radius:var(--control)}
+html[data-look]:not([data-look=orbit]) main #calendar .hHero{background:linear-gradient(120deg,var(--soft),var(--panel2));color:var(--text);border-radius:var(--corner)}
+html[data-look]:not([data-look=orbit]) main #calendar .hHero :is(p,small){color:var(--muted)}
+html[data-look]:not([data-look=orbit]) main #calendar #hBody .hPanel{border-radius:var(--corner);background:var(--panel);box-shadow:var(--depth)}
+html[data-look]:not([data-look=orbit]) main .eyebrow:before{background:var(--sage)}
+html[data-look=dune] .brand svg{filter:grayscale(1) sepia(1) saturate(3) brightness(.72)}
+@media(min-width:901px){
+ html:is([data-look=dune],[data-look=ember]) body>aside{background:transparent;box-shadow:none}
+ html:is([data-look=dune],[data-look=ember]) body>aside nav{margin-inline:auto}
+}
+@media(max-width:900px){
+ html[data-look]:not([data-look=orbit]) body aside nav button:last-child{margin:0}
+ html[data-look]:not([data-look=orbit]) main #house .cards .stat{padding:14px}
+}
+#more47{display:none}
+html[data-look=dune]{
+ --action:#c69d84;--onaction:#291911;--soft:#efe1d6;--sage:#78513f;--gold:#845b43!important
+}
+html[data-look=dune] body{background:linear-gradient(145deg,#f8f3ee,#eae0d7 68%,#f5ede7)}
+html[data-look=dune] main #solarStrip{--sage:#ddbaa2;--gold:#e4c6af;--blue:#ddbaa2}
+html[data-look=dune] #looks44 footer button.save44{color:#291911;background:#c69d84}
+html[data-look=dune] #palette44:before{background:linear-gradient(120deg,#77513f 50%,#d5b9a5 50%)}
+#drawer47{width:min(100%,510px);max-width:100%;max-height:88dvh;box-sizing:border-box;inset:auto 0 0;margin:0 auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;border:1px solid var(--line);background:var(--panel);color:var(--text);overflow:auto}
+#drawer47::backdrop,#looks44::backdrop{background:rgba(8,12,20,.54)}
+#drawer47>div{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+#drawer47 strong{font-size:21px;font-family:var(--display)}
+#drawer47 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#drawer47 button{min-height:44px;border:1px solid var(--line);background:var(--panel2);border-radius:var(--control);color:var(--text);font-size:14px}
+#drawer47 section button{display:flex;gap:9px;align-items:center;min-height:58px;padding:10px}
+#drawer47 button.chosen{background:var(--action);color:var(--onaction)}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){
+ html[data-look] body{--dock:64px;--gap45:10px;--gutter:clamp(12px,3.8vw,22px);padding:0 0 calc(var(--dock) + env(safe-area-inset-bottom,0px) + 18px);margin:0;min-width:0;scroll-padding-bottom:100px}
+ html[data-look]{scroll-padding-bottom:110px}
+ html[data-look] body>main{margin:0;max-width:none;width:100%;min-width:0;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top,0px)) max(var(--gutter),env(safe-area-inset-right,0px)) 6px max(var(--gutter),env(safe-area-inset-left,0px))}
+ html[data-look] body>aside,html[data-look]:not([data-look=orbit]) body>aside{
+ position:fixed;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);align-items:center;width:100%;max-width:none;box-sizing:border-box;height:auto;gap:0;margin:0;z-index:45;overflow:visible;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -4px 20px #0000000d;background:var(--panel);padding:5px max(5px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px))
+ }
+ html[data-look] body>aside :is(.brand,.sidebar-note){display:none}
+ html[data-look] body>aside nav[aria-label]:has([data-view=house]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:0;margin:0;padding:0;overflow:visible;border:0;background:transparent}
+ html[data-look] body>aside nav[aria-label] button.extra47{display:none!important}
+ html[data-look] body>aside nav[aria-label] button[data-view],html[data-look] body>aside #more47{
+ width:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:4px;min-width:0;height:52px;min-height:52px;margin:0;padding:4px 0;border:0;border-radius:min(16px,var(--control));font:550 11px/1.1 system-ui;letter-spacing:0;background:transparent;color:var(--muted);box-shadow:none
+ }
+ html[data-look] body>aside nav[aria-label] button[data-view] svg{display:block;width:21px;height:21px}
+ html[data-look] body>aside nav[aria-label] button[data-view] span{font-size:11px}
+ html[data-look] body>aside nav[aria-label] button[data-view][aria-current=page],html[data-look] body>aside #more47.chosen{color:var(--onaction);background:var(--action)}
+ html[data-look] body>main>header{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:0 0 12px;min-width:0}
+ html[data-look] body>main>header .eyebrow{font-size:10px;letter-spacing:.11em;margin-bottom:5px}
+ html[data-look] body>main>header h1{font-size:clamp(26px,7vw,36px);line-height:1.1;margin:0 0 5px}
+ html[data-look] body>main>header .mode{display:flex;width:100%;gap:6px;flex-wrap:wrap;justify-content:space-between;flex-direction:row;align-items:center}
+ html[data-look] body>main>header :is(#palette44,#mode-badge){min-height:44px;font-size:12px;padding:6px 10px;min-width:0;max-width:100%;line-height:1.2}
+ html[data-look] body>main>header #clock{font-size:16px;letter-spacing:-.03em;white-space:nowrap}
+ html[data-look] main .view,html[data-look] main .view :is(.card,.overview-grid,.cards,.solar,.air-grid,.form,.fgrid,.row){min-width:0;max-width:100%;box-sizing:border-box}
+ html[data-look] main .view :is(input:not([type=range]),select,textarea),html[data-look] dialog :is(input,textarea,select){font-size:16px;max-width:100%;min-width:0;box-sizing:border-box}
+ html[data-look] main .view :is(.ribbon,.toolbar,.floorBar,.row,.chips,#roomStrip,#hTabs,.cbar,.form) button,html[data-look] main .view .btn{min-height:44px;white-space:normal;line-height:1.25}
+ html[data-look] main #house>.ribbon{gap:6px;display:flex;flex-wrap:wrap;justify-content:flex-start;padding:0;margin:0 0 10px}
+ html[data-look] main #house #conditions{flex:1 1 110px;line-height:1.4;overflow-wrap:anywhere;font-size:12px}
+ html[data-look] main #house>.ribbon button{padding:7px 9px;font-size:12px}
+ html[data-look] main #house .cards,html[data-look] main #house .overview-grid{gap:10px}
+ html[data-look] main #house .overview-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-look] main #house .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-look] main #house .scene{width:100%;margin-inline:0;overflow:hidden}
+ html[data-look] main #house .cards .stat{padding:14px 12px;overflow-wrap:anywhere}
+ html[data-look] main #house .cards .reading{font-size:clamp(22px,6vw,30px);line-height:1.15;margin:10px 0 5px}
+ html[data-look] main #house .floorBar,html[data-look] main #house .toolbar{padding:8px;flex-wrap:wrap;gap:6px}
+ html[data-look] main #house #floorToggle{min-height:44px;max-width:100%}
+ html[data-look] #looks44{max-height:90dvh;max-width:94vw;padding:16px}
+ html[data-look] #looks44 .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ html[data-look] #looks44 .mini{height:42px}
+ html[data-look] #looks44 footer{position:sticky;bottom:0;background:var(--panel);padding:8px 0;margin-top:8px;z-index:1}
+ html[data-look] #looks44 footer button{min-height:44px}
+html[data-look] main :is(#calendar,#budget,#contents,#energy,#servers,#connect){overflow-wrap:anywhere;min-width:0;max-width:100%}
+ html[data-look] main :is(#servers,#calendar,#connect,#contents,#budget,#cameras,#energy) :is(.m31grid,.jfnums,.air-grid,.fgrid,.lower-grid,.hGrid,.cam-layout){grid-template-columns:minmax(0,1fr);gap:10px}
+ html[data-look] main .view :is(.m31stats){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-look] main #calendar #hBody{padding:10px;gap:10px}
+ html[data-look] main #calendar #hTabs{gap:4px;padding:6px}
+ html[data-look] main #calendar #hTabs button{flex:1 1 80px;padding:7px 4px}
+ html[data-look] main .view :is(.m31grid article,.jfitem,.hPanel,.hRow,.fgrid>*,.m31stats>* ){min-width:0;overflow-wrap:anywhere}
+ html[data-look] main .view :is(table,pre){max-width:100%}
+ html[data-look] main .view pre{overflow:auto}
+ html[data-look] main .view :is(.row,.fgrid,.toolbar){flex-wrap:wrap}
+ html[data-look] body:has(:is(input:not([type=range],[type=checkbox],[type=radio],[type=color]),textarea):focus)>aside{display:none}
+ html[data-look] main #house:not(.focus34){display:flex;flex-direction:column}
+ html[data-look] main #house:not(.focus34)>.overview-grid{display:contents}
+ html[data-look] main #house:not(.focus34) :is(.scene,.cards){margin-bottom:12px}
+ html[data-look] main #house:not(.focus34)>#airCard{margin-top:0!important}
+ html[data-look=orbit] body>main>header{border-left:3px solid var(--sage);padding-left:12px}
+ html[data-look=pearl] body>main>header .eyebrow{display:none}
+ html[data-look=pearl] main #house .scene{order:-3;border-radius:28px;box-shadow:0 9px 28px #24396018}
+ html[data-look=pearl] body>aside{border-radius:24px 24px 0 0;box-shadow:0 -4px 20px #1d284613}
+ html[data-look=ember] body>main>header{align-items:center;text-align:center}
+ html[data-look=ember] main #house .scene{order:-2;border-radius:9px;border-color:#64452e}
+ html[data-look=ember] main #house .ribbon{order:-3}
+ html[data-look=ember] body>aside nav[aria-label] button[data-view][aria-current=page]{background:#33251b;color:#ffc48d;box-shadow:inset 0 -2px #f6a967;border-radius:8px}
+ html[data-look=reef] body>main>header{border:1px solid #275048;background:#0b1b1c;border-radius:12px;padding:12px}
+ html[data-look=reef] main #house .cards .daylight{order:2}
+ html[data-look=reef] main #house .cards .stat{border-radius:8px}
+ html[data-look=dune] body>main>header{padding:5px 2px}
+ html[data-look=dune] body>main>header h1{font-size:clamp(31px,8.5vw,40px)}
+ html[data-look=dune] main #house:not(.focus34) .scene{order:0;border-radius:22px}
+ html[data-look=dune] body>aside{background:#fffaf5;border-radius:20px 20px 0 0}
+ html[data-look=iris] main #house:not(.focus34) .cards{display:contents}
+ html[data-look=iris] main #house:not(.focus34){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-look=iris] main #house:not(.focus34) :is(.ribbon,.scene,#warning30,#roomStrip,#solarStrip,.daylight,#airCard){grid-column:1/-1;margin-bottom:0}
+ html[data-look=iris] main #house:not(.focus34) .cards .stat{order:-3;border-radius:20px}
+ html[data-look=iris] main #house .cards .stat:nth-of-type(even){background:linear-gradient(135deg,#392957,#211e42)}
+ html[data-look=iris] body>main>header h1{background:linear-gradient(100deg,#f3eaff,#bda7ff);background-clip:text;color:transparent}
+}
+@media(max-height:500px) and (max-width:1000px){
+ html[data-look] body>aside nav[aria-label] button[data-view],html[data-look] body>aside #more47{flex-direction:row;min-height:44px;height:44px;gap:6px}
+ html[data-look] body>main>header{flex-direction:row;flex-wrap:wrap;align-items:center}
+ html[data-look] body>main>header .mode{width:auto;margin-left:auto}
+ #drawer47 section{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:370px){
+ html[data-look] body>main>header :is(#palette44,#mode-badge){padding:5px 7px;font-size:11px}
+ html[data-look] body>main>header #clock{font-size:14px}
+ html[data-look] #looks44{padding:11px}
+}
+
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){
+ html[data-look] #looks44 .samples button small{line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+ html[data-look] #looks44 .mini{grid-template-rows:1fr 1fr}
+ html[data-look] #looks44 .samples button[data-id=pearl] .mini{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}
+ html[data-look] #looks44 .samples button[data-id=pearl] i:nth-child(2){grid-column:1/3;grid-row:1}
+ html[data-look] #looks44 .samples button[data-id=pearl] i:first-child{grid-column:1;grid-row:2}
+ html[data-look] #looks44 .samples button[data-id=pearl] i:last-child{display:none}
+ html[data-look] #looks44 .samples button[data-id=dune] .mini{grid-template-rows:1fr 2fr;grid-template-columns:1fr 1fr}
+ html[data-look] #looks44 .samples button[data-id=dune] i:first-child{grid-column:1;grid-row:1;background:#c69d84}
+ html[data-look] #looks44 .samples button[data-id=dune] i:nth-child(3){grid-column:2;grid-row:1;background:#e4cdbf}
+ html[data-look] #looks44 .samples button[data-id=dune] i:nth-child(2){grid-column:1/3;grid-row:2}
+ html[data-look] #looks44 .samples button[data-id=iris] .mini{transform:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ html[data-look] #looks44 .samples button[data-id=iris] .mini i{grid-column:auto;grid-row:auto}
+}
+
+html[data-look] main #house .cards .stat button.statAction{
+ background:transparent!important; border:0!important; border-radius:inherit!important; box-shadow:none!important; padding:0; cursor:pointer
+}
+html[data-look] main #house .cards .stat button.statAction:focus-visible{outline:3px solid var(--sage);outline-offset:-4px}
+html[data-look=dune] main #house #solarStrip{background:linear-gradient(120deg,#402e26,#30231d);color:#fff8f2;--text:#fff8f2;--sage:#f5ceae;--muted:#f1decd;--line:#765d50;border-color:#544035}
+html[data-look=dune] main #house #solarStrip :is(.solar-label,small){color:var(--muted)}
+html[data-look=dune] main #house #solarStrip .solar-big{color:var(--text)}
+html[data-look=dune] main #house #solarStrip .solar-sun{opacity:1;background:#d8b39b}
+html[data-look=dune] main #house #solarStrip .solar-sun svg{color:#372419}
+@media(min-width:1140px){
+ html:is([data-look=pearl],[data-look=dune]) #house:not(.focus34) > #solarStrip{grid-column:2;grid-row:6;display:flex;flex-direction:column;align-items:stretch;padding:18px;gap:16px;margin-bottom:14px}
+ html[data-look=dune] #house:not(.focus34) > #solarStrip{grid-column:1}
+ #house > #solarStrip .solar-today{border:0;padding:0}
+}
+@media(min-width:701px) and (max-width:900px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}

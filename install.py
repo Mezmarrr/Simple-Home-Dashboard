@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import shutil
 
-FILES = """calendar.js calendar.css hub.js hub.css app.js budget.js config.js contents.js dashboard.js floor.js index.html
+FILES = """themes.css themes.js calendar.js calendar.css hub.js hub.css app.js budget.js config.js contents.js dashboard.js floor.js index.html
 manifest.webmanifest orbit.css orbit.js solar.js style.css assets/icon.svg
 assets/labels.svg assets/plan.svg assets/roof.svg""".split()
 
@@ -15,7 +15,7 @@ def install(config, family=False):
         raise SystemExit("Choose the configuration directory containing configuration.yaml.")
     target = config / "www" / "orbit"
     if target.exists() or target.is_symlink():
-        raise SystemExit(f"Existing installation left intact at {target}")
+        raise SystemExit("Existing installation left intact.")
     component = config / "custom_components" / "family_hub"
     profile = config / "orbit-family.json"
     if family and (component.exists() or component.is_symlink() or profile.exists() or profile.is_symlink()):
@@ -33,9 +33,9 @@ def install(config, family=False):
             shutil.copyfile(source.parent / "custom_components" / "family_hub" / name, component / name)
         profile.touch(mode=0o600, exist_ok=False)
         profile.write_bytes((source.parent / "orbit-family.example.json").read_bytes())
-        print("Replace placeholders in", profile)
+        print("Replace the placeholders in orbit-family.json.")
         print("Allow Home Assistant to read the file. Add family_hub: to configuration.yaml and restart.")
-    print(f"Installed in {target}. Open /local/orbit/index.html on your Home Assistant server.")
+    print("Installed. Open /local/orbit/index.html on your Home Assistant server.")
 
 
 if __name__ == "__main__":

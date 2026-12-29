@@ -2,6 +2,23 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
+## Choose a layout
+
+Open **Theme** near the clock. Preview a layout, then save or cancel. The installed dashboard remembers the choice in the current browser, separately for each Home Assistant user when an account is available. The standalone demo resets on refresh.
+
+| Theme | Desktop layout |
+| --- | --- |
+| Orbit | Midnight blue with a classic sidebar |
+| Pearl | Silver panels, compact navigation and charts on the right |
+| Ember | Copper highlights, top navigation and a panoramic house view |
+| Reef | Mint accents with readings on the left |
+| Dune | Linen and milk chocolate with charts on the left |
+| Iris | Lavender tiles above the house and navigation on the right |
+
+On phones, the bottom bar opens House, Family, Cameras and Energy. **More** opens Contents, Budget, Servers and Connect. Turn off Focus to see the overview tiles.
+
+For an existing Orbit installation, back up your dashboard and copy the updated `index.html`, `themes.css` and `themes.js` together. Keep your own configuration and artwork. Reload the dashboard after updating.
+
 ## Try Pine House in your browser
 
 **[Open the standalone demo file](docs/index.html)** and click **Download raw file** in GitHub’s file toolbar. Open the downloaded HTML in a modern browser. If you already downloaded this repository, double-click `docs/index.html`. No sign-in, install or server required.
@@ -37,10 +54,10 @@ Choose **Code → Download ZIP** on GitHub and extract it. You need an existing 
 Alternatively, replace step 2 with this command from the extracted directory on a machine with Python 3 and access to the configuration folder.
 
 ```sh
-python3 install.py CONFIG_FOLDER --family
+python3 install.py "CONFIG_FOLDER" --family
 ```
 
-Replace `CONFIG_FOLDER` with the folder containing your own `configuration.yaml`. Omit `--family` for the dashboard alone. The command copies files. Complete the settings and restart steps below for Family Hub.
+Replace `"CONFIG_FOLDER"` with the folder containing your own `configuration.yaml`. Omit `--family` for the dashboard alone. The command copies files. Complete the settings and restart steps below for Family Hub.
 
 The installer refuses to replace an existing installation. For upgrades, back up the installed folder and copy the new files manually, merging your custom settings and assets. Refresh the browser cache.
 
