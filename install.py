@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import shutil
 
-FILES = """themes.css themes.js calendar.js calendar.css hub.js hub.css app.js budget.js config.js contents.js dashboard.js floor.js index.html
+FILES = """jarvis.js themes.css themes.js calendar.js calendar.css hub.js hub.css app.js budget.js config.js contents.js dashboard.js floor.js index.html
 manifest.webmanifest orbit.css orbit.js solar.js style.css assets/icon.svg
 assets/labels.svg assets/plan.svg assets/roof.svg""".split()
 

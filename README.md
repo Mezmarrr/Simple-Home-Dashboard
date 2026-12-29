@@ -2,6 +2,12 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
+## Optional Jarvis assistant
+
+[Set up Jarvis](jarvis/README.md) for local text conversations, voice through Home Assistant Assist, optional household context and Android wake words. The guide includes CPU and NVIDIA deployment, local speech services, testing and rollback. Jarvis is off by default. The dashboard and standalone demo need no AI services.
+
+On an existing installation, follow the upgrade steps in the guide. Keep your installed settings private.
+
 ## Choose a layout
 
 Open **Theme** near the clock. Preview a layout, then save or cancel. The installed dashboard remembers the choice in the current browser, separately for each Home Assistant user when an account is available. The standalone demo resets on refresh.
@@ -17,7 +23,7 @@ Open **Theme** near the clock. Preview a layout, then save or cancel. The instal
 
 On phones, the bottom bar opens House, Family, Cameras and Energy. **More** opens Contents, Budget, Servers and Connect. Turn off Focus to see the overview tiles.
 
-For an existing Orbit installation, back up your dashboard and copy the updated `index.html`, `themes.css` and `themes.js` together. Keep your own configuration and artwork. Reload the dashboard after updating.
+For an existing Orbit installation, back up your dashboard and copy the updated `index.html`, `jarvis.js`, `themes.css` and `themes.js` together. Keep your own configuration and artwork. Reload the dashboard after updating.
 
 ## Try Pine House in your browser
 
@@ -120,7 +126,7 @@ Before contributing, inspect the staged files and diff. Ignore rules do not prot
 
 ## Development
 
-Run `cd dashboard && node ../smoke.cjs` with Node.js 20 or newer for a simulated DOM startup and navigation check. No npm packages are required. Test camera playback and entity control separately against your own server.
+Run `cd dashboard && node ../smoke.cjs` with Node.js 20 or newer for a simulated DOM startup and navigation check. Open the local file `tests/jarvis.html` in a browser for offline chat checks with simulated replies. Look for PASS. No npm packages are required. Test camera playback and entity control separately against your own server.
 
 Released under the MIT License.
 

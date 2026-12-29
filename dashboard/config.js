@@ -1,5 +1,7 @@
 // Public defaults. Keep this file free of credentials and personal information.
 window.HOUSE_CONFIG = {
+  // Optional. Use the entity ID of a dedicated local conversation agent.
+  jarvis: {enabled: false, agent: ''},
   brand: 'ORBIT', brandSub: 'HOME DASHBOARD', title: 'Home overview',
   currency: 'USD', cameraMinutes: 5,
   solar: {refreshMinutes: 5, fromHour: 5, toHour: 19},

@@ -1,0 +1,11 @@
+# Only for Home Assistant on the same host using host networking.
+services:
+  ollama:
+    ports:
+      - "127.0.0.1:11434:11434"
+  whisper:
+    ports:
+      - "127.0.0.1:10300:10300"
+  piper:
+    ports:
+      - "127.0.0.1:10200:10200"

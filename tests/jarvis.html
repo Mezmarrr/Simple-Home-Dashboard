@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis offline checks</title>
+<link rel="stylesheet" href="../dashboard/orbit.css">
+<aside><nav><button data-view="servers">Servers</button></nav></aside>
+<main><section id="servers"></section></main>
+<output>Running checks</output>
+<script>
+'use strict';
+const calls = [];
+const app = window.HouseApp = {
+  config: {jarvis:{enabled:true, agent:'conversation.example'}},
+  ha: {on:true,pending:{}}, onConnected:[], onDisconnected:[],
+  show(id){document.getElementById(id).hidden = false},
+  async haCall(request) {
+    calls.push(request);
+    return {conversation_id:'example-thread',response:{speech:{plain:{speech:'<b>example</b>'}}}};
+  }
+};
+</script>
+<script src="../dashboard/jarvis.js"></script>
+<script>
+async function test(){
+  function assert(condition, label){if(!condition) throw Error(label)}
+  document.querySelector('[data-view=jarvis]').click();
+  const root = document.getElementById('jarvis').shadowRoot;
+  const q = selector => root.querySelector(selector);
+  const send = () => q('form').onsubmit({preventDefault(){}});
+  q('aside button').click();
+  assert(!calls.length && q('input').value, 'Suggestion must wait for Send');
+  await send();
+  assert(calls[0].agent_id==='conversation.example' && calls[0].type==='conversation/process', 'Explicit agent');
+  assert(!q('#log b') && q('#log').textContent.includes('<b>example</b>'), 'Text only');
+  q('input').value='Follow up';
+  await send();
+  assert(calls[1].conversation_id==='example-thread', 'Follow-up');
+  q('#clear').click();
+  q('input').value='Start again';
+  await send();
+  assert(!calls[2].conversation_id, 'New conversation');
+  let finish;
+  app.haCall = () => new Promise(resolve => {finish=resolve});
+  q('input').value='Pending';
+  const turn=send();
+  assert(q('[type=submit]').disabled, 'One pending request');
+  app.ha.on=false;
+  app.onDisconnected.forEach(fn=>fn());
+  finish({response:{speech:{plain:{speech:'Late reply'}}}});
+  await turn;
+  assert(!q('#log').textContent && q('input').disabled, 'Disconnect clears stale replies');
+  app.ha.on=true;
+  app.onConnected.forEach(fn=>fn());
+  app.haCall=async()=>{throw Error('simulated failure')};
+  q('input').value='Test';
+  await send();
+  assert(!q('[type=submit]').disabled && q('#status').textContent.includes('No reply'), 'Recover after failure');
+}
+test().then(()=>document.querySelector('output').textContent='PASS')
+      .catch(e=>document.querySelector('output').textContent='FAIL '+e.message);
+</script>
+</html>
