@@ -2,6 +2,10 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
+## Orbit Home 2 preview
+
+[Build and install the React and TypeScript preview](orbit-v2/README.md) alongside Orbit. Try six responsive themes, lighting groups, energy estimates, Contents, camera snapshots and optional Assist chat. The original installation remains available.
+
 ## Optional Jarvis assistant
 
 [Set up Jarvis](jarvis/README.md) for local text conversations, voice through Home Assistant Assist, optional household context and Android wake words. The guide includes CPU and NVIDIA deployment, local speech services, testing and rollback. Jarvis is off by default. The dashboard and standalone demo need no AI services.
