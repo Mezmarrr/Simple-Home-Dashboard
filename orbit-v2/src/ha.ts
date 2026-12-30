@@ -1,3 +1,5 @@
+import { create } from "zustand";
+import { client } from "./queries";
 import { useSyncExternalStore } from "react";
 import {
   createConnection,
@@ -14,17 +16,17 @@ type Session = {
   write: boolean;
   cameras: string[];
 };
-let session: Session = {
+export const useSession = create<Session>(() => ({
   status: "Connecting",
   user: "",
   write: false,
   cameras: [],
-};
+}));
 let states: HassEntityStates = {},
   socket: Connection | undefined,
   auth: Auth | undefined;
 const subs = new Map<string, Set<() => void>>();
-function subscribe(key: string, fn: () => void) {
+export function subscribe(key: string, fn: () => void) {
   let set = subs.get(key);
   if (!set) subs.set(key, (set = new Set()));
   set.add(fn);
@@ -36,16 +38,7 @@ function subscribe(key: string, fn: () => void) {
 function emit(key: string) {
   subs.get(key)?.forEach((f) => f());
 }
-function change(next: Partial<Session>) {
-  session = { ...session, ...next };
-  emit("@");
-}
-export function useSession() {
-  return useSyncExternalStore(
-    (fn) => subscribe("@", fn),
-    () => session,
-  );
-}
+const change = useSession.setState;
 export function useEntity(id: string) {
   return useSyncExternalStore(
     (fn) => subscribe(id, fn),
@@ -53,12 +46,12 @@ export function useEntity(id: string) {
   );
 }
 export const current = () => states;
-export const enabled = () => session.write && session.status === "Live";
-export const controls = (v: boolean) =>
-  change({ write: v && session.status === "Live" });
+export const enabled = () =>
+  !!socket?.connected && useSession.getState().status === "Live";
 export const connection = () => socket;
 export const getToken = async () => {
-  if (!auth || session.status !== "Live") throw Error("Disconnected");
+  if (!auth || useSession.getState().status !== "Live")
+    throw Error("Disconnected");
   if (auth.expired) await auth.refreshAccessToken();
   return auth.accessToken;
 };
@@ -66,7 +59,7 @@ export async function request<T>(msg: {
   type: string;
   [k: string]: unknown;
 }): Promise<T> {
-  if (!socket?.connected || session.status !== "Live")
+  if (!socket?.connected || useSession.getState().status !== "Live")
     throw Error("Disconnected");
   return socket.sendMessagePromise<T>(msg);
 }
@@ -76,7 +69,7 @@ export function service(
   entity_id: string | string[],
   data: Record<string, unknown> = {},
 ) {
-  if (!enabled()) return Promise.reject(Error("Controls locked"));
+  if (!enabled()) return Promise.reject(Error("Disconnected"));
   return request({
     type: "call_service",
     domain,
@@ -99,11 +92,11 @@ function receive(next: HassEntityStates) {
   for (const key of subs.keys())
     if (key !== "@" && old[key] !== next[key]) emit(key);
   if (
-    session.status !== "Live" &&
+    useSession.getState().status !== "Live" &&
     socket?.connected &&
     Object.keys(next).length
   ) {
-    change({ status: "Live" });
+    change({ status: "Live", write: true });
     change({
       cameras: settings.cameras.filter(
         (x) => x.startsWith("camera.") && !!states[x],
@@ -112,6 +105,7 @@ function receive(next: HassEntityStates) {
   }
 }
 function offline() {
+  client.clear();
   change({ status: "Offline", write: false, cameras: [] });
   receive({});
 }

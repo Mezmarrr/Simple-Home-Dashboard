@@ -2,22 +2,15 @@
   "compilerOptions": {
     "target": "ES2023",
     "module": "ESNext",
-    "lib": [
-      "ES2023",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "types": [
-      "vite/client"
-    ],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
     "moduleResolution": "bundler",
+    "allowJs": true,
     "strict": true,
     "jsx": "react-jsx",
     "skipLibCheck": true,
     "noEmit": true,
     "verbatimModuleSyntax": true
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

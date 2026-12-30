@@ -1,3 +1,5 @@
+import { QueryClientProvider } from "@tanstack/react-query";
+import { client } from "./queries";
 import {
   lazy,
   Suspense,
@@ -11,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import {
   House,
   CalendarDays,
+  Flower2,
   Camera,
   Package,
   Wallet,
@@ -19,14 +22,12 @@ import {
   Server,
   Settings2,
   Ellipsis,
-  LockKeyhole,
-  LockKeyholeOpen,
   Palette,
   X,
   ArrowUpRight,
   Orbit,
 } from "lucide-react";
-import { start, controls, useSession } from "./ha";
+import { start, useSession } from "./ha";
 import Home, { Energy } from "./Home";
 import { Go } from "./ui";
 import "./style.css";
@@ -36,6 +37,7 @@ const Servers = lazy(() => import("./Servers"));
 const pages = {
   House,
   Family: CalendarDays,
+  Garden: Flower2,
   Cameras: Camera,
   Contents: Package,
   Budget: Wallet,
@@ -65,7 +67,7 @@ class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
   render() {
     return this.state.broken ? (
       <article className="panel">
-        This preview page could not load.{" "}
+        This page could not load.{" "}
         <a href={original} target="_top">
           Open the original dashboard
         </a>
@@ -76,7 +78,7 @@ class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
   }
 }
 function App() {
-  const { status, user, write } = useSession();
+  const { status, user } = useSession();
   const [page, go] = useState("House"),
     [modal, open] = useState(""),
     [theme, paint] = useState("Orbit"),
@@ -128,10 +130,6 @@ function App() {
     go(p);
     open("");
   }
-  function lock() {
-    if (write) controls(false);
-    else open("Live controls");
-  }
   const link = (name: string) => {
     const Icon = pages[name as keyof typeof pages];
     return (
@@ -155,7 +153,7 @@ function App() {
           <div className="brand">
             <Orbit />
             <span>
-              Orbit <b>2.0</b>
+              Orbit <b>2.1</b>
             </span>
           </div>
           <nav>
@@ -178,7 +176,7 @@ function App() {
           <header>
             <div>
               <div className="eyebrow">
-                ORBIT HOME <span>PREVIEW</span>
+                ORBIT HOME <span>2.1</span>
               </div>
               <h1>{page === "House" ? "Home overview" : page}</h1>
               <small>
@@ -190,10 +188,6 @@ function App() {
               <span className={"status " + (status === "Live" ? "live" : "")}>
                 {status}
               </span>
-              <button disabled={status !== "Live"} onClick={lock}>
-                {write ? <LockKeyholeOpen /> : <LockKeyhole />}
-                {write ? "Controls on" : "Read only"}
-              </button>
               <button onClick={() => open("Appearance")}>
                 <Palette />
                 {theme}
@@ -211,8 +205,8 @@ function App() {
                 <>
                   <p>
                     {status === "Offline"
-                      ? "Reconnecting. Controls are locked."
-                      : "Open the preview inside Home Assistant or sign in in this tab."}
+                      ? "Reconnecting. Waiting for Home Assistant."
+                      : "Open Orbit inside Home Assistant or sign in in this tab."}
                   </p>
                   {parent === window && status !== "Offline" && (
                     <button className="accent" onClick={() => start(true)}>
@@ -239,17 +233,14 @@ function App() {
               ) : page === "Settings" ? (
                 <div className="split">
                   <article className="panel">
-                    <h2>Preview settings</h2>
+                    <h2>Dashboard settings</h2>
                     <p>
                       Themes save separately for this version. Changes to shared
-                      data and devices are real when controls are on.
+                      data and devices are real.
                     </p>
                     <button onClick={() => open("Appearance")}>
                       Appearance
                     </button>{" "}
-                    <button disabled={status !== "Live"} onClick={lock}>
-                      {write ? "Lock controls" : "Enable controls"}
-                    </button>
                   </article>
                   <article className="panel">
                     <h2>Original dashboard</h2>
@@ -325,23 +316,6 @@ function App() {
                 Use {theme}
               </button>
             </>
-          ) : modal === "Live controls" ? (
-            <>
-              <p>
-                This enables device actions, Jarvis requests and shared edits on
-                the live household system for this session. Reload or lock to
-                return to read-only mode.
-              </p>
-              <button
-                className="accent"
-                onClick={() => {
-                  controls(true);
-                  open("");
-                }}
-              >
-                Enable live controls
-              </button>
-            </>
           ) : null}
         </dialog>
         {alert && (
@@ -353,5 +327,9 @@ function App() {
     </Go.Provider>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <QueryClientProvider client={client}>
+    <App />
+  </QueryClientProvider>,
+);
 start();

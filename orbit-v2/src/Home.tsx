@@ -91,9 +91,7 @@ const Marker = memo(function Marker({
       aria-label={name + " " + light.state}
       title={name + " · " + light.state}
       onClick={() =>
-        write
-          ? toggle([id])
-          : notice(name + " · " + light.state + " · Read only")
+        write ? toggle([id]) : notice(name + " · " + light.state + " · Offline")
       }
     >
       <Lightbulb size={14} />

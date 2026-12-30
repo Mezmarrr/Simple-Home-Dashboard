@@ -1,11 +1,13 @@
-# Orbit Home 2 preview
+# Orbit Home 2.1
 
-This React, TypeScript and Vite client runs beside the original Orbit dashboard. It ships with fictional entity IDs, four example lights and the original public illustrations. The six layouts are Orbit, Pearl, Dune, Ember, Reef and Iris.
+A React and TypeScript dashboard for Home Assistant. Version 2.1 brings Family, Garden, Contents and Cameras into the dashboard without loading the original tool pages in separate frames. The optional Budget app still runs separately.
 
-## Install alongside Orbit
+**Live controls are enabled when Home Assistant connects.** The extra preview lock is gone. Home Assistant account permissions still apply. A disconnect disables service calls and clears cached queries. Test with a restricted account before adding the dashboard to a shared display.
 
-1. Follow the [original installation guide](../README.md) first. The preview loads the illustrations and Contents editor from the sibling `orbit` web folder. Keep that folder in place.
-2. Use a private working copy and a current Node.js LTS release. From the repository root run the commands below. The build needs Node.js only on your development machine.
+## Install or upgrade
+
+1. Follow the [original setup guide](../README.md) to install Orbit. Keep the original dashboard available. This client reuses the public roof, floor plan and label illustrations from the sibling Orbit web folder.
+2. Install a current Node.js LTS release on your development machine. From the repository root, run the following commands. Chrome is required for the last step.
 
 ```sh
 cd orbit-v2
@@ -15,21 +17,26 @@ npm run build
 node smoke.mjs
 ```
 
-The final command requires Chrome. It intercepts browser requests with simulated data. Run it with the supplied examples before customising them. It checks all six themes at ten widths, navigation, Contents, live updates, group switching, Assist and disconnection.
+Run these tests before customising the example settings. The browser test intercepts requests and uses synthetic data. It checks six themes across ten widths, seven Family tabs, Garden journal creation, Contents editing, camera controls, live updates, history request deduplication, a group command, Assist and disconnection.
 
-3. Edit [src/settings.ts](src/settings.ts) in your private copy, then run `npm run build` again. Copy only the **contents** of `dist` to a new folder named `orbit-v2` beside the installed `orbit` folder.
-4. In Home Assistant add a Webpage dashboard at `/local/orbit-v2/index.html`. Keep the original dashboard and default unchanged. Open the preview through the same Home Assistant origin so it can use the current session.
-5. Check the read-only view first. Use **Appearance** to preview and save a theme in this browser. **Read only → Enable live controls** enables real commands and edits. Reloading or losing the connection locks them again. Home Assistant permissions still apply. A budget app has its own access controls.
+3. Edit [settings.ts](src/settings.ts) in a private working copy. Replace the fictional IDs or remove unused entries. Run `npm run build` again.
+4. Back up any existing installation. Copy the contents of `dist` into the web folder named `orbit-v2` beside the original `orbit` folder. Copy assets first and replace the index last. No Node server is needed.
+5. In Home Assistant, create or update a Webpage dashboard pointing to `/local/orbit-v2/index.html?v=2.1.0`. Open it through the same Home Assistant origin. Verify your devices and permissions before choosing a default dashboard.
 
-## Configure the example
+To roll back, select the original dashboard or restore the previous files and Webpage URL. Saved edits and device actions persist.
 
-- Use individual light entities. Each group references a subset of the lights list. The first `indoorCount` entries contribute to estimated usage at `watts` per bulb. Daily history uses browser-local midnight and excludes dimming and standby.
-- Each pin uses a zero-based light index and horizontal and vertical positions from 0 to 10000. The optional text helper overrides the example string. Replace the illustrated assets only in your private installation.
-- Assign current solar power in watts, daily energy, weather, a fan, particulate sensor and optional camera IDs. Camera snapshots load on request. Leave the budget URL blank unless you have a trusted app to open.
-- Family uses the optional Family Hub integration from the original guide. Keep using the original for full planning and calendar editing. Contents uses the same per-user inventory and Home Assistant media source as public Orbit. Back up both before testing edits. Verify storage is online before attaching photos.
-- For optional [Jarvis](../jarvis/README.md), name an Assist pipeline **Jarvis**. This preview sends text to that pipeline when controls are enabled. Its abilities depend on your agent and exposed devices.
-- Servers and Coming up are optional. The server sensor expects a Unix timestamp in the received attribute, docker_ok, and a containers array with name, state and health. The planner expects a timestamp state and an events attribute with day, title, at and a Unix end time named until. No reporter is installed automatically.
+## Configure the features
 
-All client settings are visible to browsers. Never include secrets, private endpoints or personal records in a public build. Publish neither your customised settings nor your generated assets.
+- **Lighting** uses individual light entities. Groups reference entries in the lights array. The first `indoorCount` entries contribute to the energy estimate at `watts` per bulb. Dimming and standby are excluded. History is measured from browser-local midnight and cached for five minutes.
+- **Floor plan** pins use a zero-based light index and horizontal and vertical positions from 0 to 10000. The optional text helper overrides the fallback pins. Replace illustrations only in a private installation.
+- **Energy and air** accept current generation in watts, daily energy, a weather entity, fan and particulate sensor.
+- **Family** provides Today, Calendar, Chores, Rewards, Meals, Cookbook and Shopping. Add each calendar as a tuple of entity ID, display label and colour. An empty list displays no calendars. The calendar uses the signed-in account's permissions. Calendar reads run in parallel and cache for 15 seconds. Refresh or save an event to clear the calendar cache. Install [Family Hub](../custom_components/family_hub) using the [main guide](../README.md) for shared lists and members. Member labels come from its private profile. Leave idle at zero to disable the photo frame.
+- **Garden** stores a journal and shortlist per Home Assistant user. The planting windows are examples. Adapt them to your climate. This edition does not schedule notifications or use a private weather service.
+- **Contents** shares the original public Orbit inventory key and media source. Back up inventory and attachments before edits. Verify that Home Assistant media storage is online.
+- **Cameras** use the configured camera list. Start streams on demand or refresh stills in parallel. **Budget** accepts a trusted app origin. Leave it blank if unused.
+- **Jarvis** is optional. Follow the [local assistant guide](../jarvis/README.md) and name an Assist pipeline **Jarvis**. Sending a message can control devices if your agent has that permission.
+- **Servers** expects a sensor with a Unix timestamp in `received`, a `docker_ok` flag and a `containers` array with name, state and health. **Coming up** accepts a planner sensor with a timestamp state and an events attribute containing day, title, at and a Unix end time named until. These reporters are optional and are not installed automatically.
 
-To roll back, switch back to Orbit and remove only the preview Webpage entry. Device actions and saved inventory edits persist.
+## Privacy
+
+Client settings and bundled assets can be read by anyone able to retrieve the dashboard. Keep credentials, household records and personal images out of the client. Do not commit your customised settings or generated build. The example uses fictional mappings and requires no exported Home Assistant configuration.

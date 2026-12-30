@@ -1,0 +1,113 @@
+#calendar #hDialog {
+  width: min(655px, 95vw);
+  overflow: auto;
+  box-sizing: border-box;
+}
+#calendar #hForm :is(input:not([type="checkbox"]), select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+#calendar #hForm .kLine {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 1.2fr 42px;
+  gap: 5px;
+  margin: 6px 0;
+}
+#calendar #hForm .kPick {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--wash);
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#calendar .kPick small,
+#calendar #hForm small {
+  display: block;
+  color: var(--sub);
+  line-height: 1.55;
+}
+#calendar #hForm .kPick input {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  accent-color: #158573;
+  appearance: auto;
+}
+#calendar #hForm button,
+#calendar #hBody button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#calendar .kIngredients {
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 8px 0;
+}
+#calendar .kIngredients div {
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 0;
+}
+#calendar #hBody .hPlan .kDinner {
+  min-width: 0;
+}
+#calendar .kDinner button {
+  width: 100%;
+  margin: 3px 0;
+}
+#calendar summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+#calendar .hPlan .hRow {
+  grid-template-columns: minmax(65px, 0.7fr) repeat(2, minmax(0, 1fr)) minmax(
+      165px,
+      1.6fr
+    );
+}
+@media (max-width: 720px) {
+  #calendar #hBody .hPlan .hRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding: 12px 6px;
+  }
+  #calendar #hBody .hPlan .hRow:first-child {
+    display: none;
+  }
+  #calendar .hPlan .hRow > :first-child,
+  #calendar .hPlan .hRow > :last-child {
+    grid-column: 1/-1;
+  }
+  #calendar .hPlan .hRow button {
+    font-size: 14px;
+    min-height: 42px;
+  }
+  #calendar #hForm .kLine {
+    grid-template-columns: 1fr 42px;
+    padding: 7px;
+    background: var(--wash);
+    border-radius: 12px;
+  }
+  #calendar .kLine :first-child,
+  #calendar .kLine :nth-child(2) {
+    grid-column: 1/-1;
+  }
+  #calendar #hTabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #calendar #hTabs button {
+    flex: 1 0 85px;
+  }
+}

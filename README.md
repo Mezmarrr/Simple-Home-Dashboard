@@ -2,9 +2,11 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
-## Orbit Home 2 preview
+## Orbit Home 2.1
 
-[Build and install the React and TypeScript preview](orbit-v2/README.md) alongside Orbit. Try six responsive themes, lighting groups, energy estimates, Contents, camera snapshots and optional Assist chat. The original installation remains available.
+[Install Orbit Home 2.1](orbit-v2/README.md) alongside the original dashboard. The React client includes a seven-tab family planner, Garden journal, Contents register, camera wall and six responsive themes. TanStack Query caches history and calendar reads. Zustand tracks the live session.
+
+**Upgrading from the preview?** Signed-in users can now operate devices as soon as Home Assistant connects. Check account permissions and review the settings before deploying.
 
 ## Optional Jarvis assistant
 

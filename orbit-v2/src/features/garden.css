@@ -1,0 +1,184 @@
+#garden[hidden] {
+  display: none !important;
+}
+#garden,
+#gardenForm {
+  font: 15px/1.55 system-ui;
+  color: #e5f3f2;
+  --mint: #83e7bc;
+  --edge: #28454e;
+  text-align: left;
+}
+#garden {
+  display: block;
+  overflow: auto;
+  padding: 8px 4px 100px;
+  min-width: 0;
+}
+#garden *,
+#gardenForm * {
+  box-sizing: border-box;
+}
+#garden .grow,
+#garden .gbanner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+#garden .gbanner {
+  background:
+    radial-gradient(ellipse at top right, #215850, transparent 70%), #112e36;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-radius: 20px;
+  margin: 16px 0 24px;
+}
+#garden .ggrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 15px;
+  align-items: start;
+}
+#garden article,
+#gardenForm {
+  border-radius: 18px;
+  padding: 21px;
+  background: #10202e;
+  border: 1px solid var(--edge);
+  margin: 0 0 10px;
+}
+#garden article.in {
+  background: linear-gradient(130deg, #153834, #10242c);
+  border-color: #387966;
+}
+#garden :is(h2, h3, h4) {
+  margin: 5px 0 10px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f5fffb;
+  text-transform: none;
+}
+#garden h2 {
+  font-size: clamp(21px, 3vw, 32px);
+}
+#garden h3 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+#garden p,
+#garden footer {
+  margin: 10px 0;
+  color: #b5c9d2;
+}
+#garden b {
+  color: #eefaff;
+  margin-right: 6px;
+}
+#garden small {
+  color: #bdd0db;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+#garden .in small,
+#garden summary,
+#garden a {
+  color: var(--mint);
+}
+#garden details,
+#garden footer {
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  margin-top: 16px;
+}
+#garden summary {
+  cursor: pointer;
+}
+#garden button,
+#gardenForm :is(button, input, select) {
+  cursor: pointer;
+  font: 600 14px system-ui;
+  color: #deeeee;
+  background: #182f40;
+  border: 1px solid #31505e;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+#garden button:hover,
+#garden button.hot,
+#gardenForm .hot {
+  background: var(--mint);
+  color: #0d2927;
+}
+#garden progress {
+  accent-color: var(--mint);
+  width: 100%;
+}
+#gardenForm {
+  margin: auto;
+  width: min(94vw, 410px);
+  color-scheme: dark;
+}
+#gardenForm::backdrop {
+  background: #020912b8;
+}
+#gardenForm :is(input, select) {
+  display: block;
+  width: 100%;
+  margin: 5px 0 14px;
+}
+@media (max-width: 900px) {
+  aside nav:has([data-view="garden"]) {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  aside nav:has([data-view="garden"]) button {
+    flex: 1 0 62px;
+  }
+}
+@media (min-width: 901px) {
+  aside:has([data-view="garden"]) {
+    overflow-y: auto;
+  }
+}
+#garden .gfilters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+#garden .gfilters label {
+  flex: 1 1 145px;
+  font-size: 13px;
+  color: #bed6d8;
+}
+#garden .gfilters :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid #365263;
+  color: #e2f7ed;
+  background: #102536;
+  font: inherit;
+  margin-top: 5px;
+}
+#garden .gcheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  color: #d5e9ef;
+}
+#garden .gcheck input {
+  width: 21px;
+  height: 21px;
+  accent-color: #83e7bc;
+  margin: 0;
+  appearance: auto;
+}

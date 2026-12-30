@@ -188,7 +188,7 @@ export default function Jarvis() {
         <small>
           {write
             ? "Messages go to live Assist and may operate devices."
-            : "Enable live controls to send a question."}
+            : "Waiting for Home Assistant."}
         </small>
       </article>
       <Agenda />

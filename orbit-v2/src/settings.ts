@@ -6,6 +6,12 @@ const lights = [
   "light.example_four",
 ];
 export const settings = {
+  idle: 0,
+  calendars: [["calendar.example", "Example", "#b3dedc"]] as [
+    string,
+    string,
+    string,
+  ][],
   lights,
   indoorCount: 3,
   watts: 8,
@@ -21,7 +27,7 @@ export const settings = {
   weather: "weather.example",
   fan: "fan.example",
   particles: "sensor.example_pm25",
-  cameras: [] as string[],
+  cameras: ["camera.example"] as string[],
   budget: "",
   server: "sensor.example_server",
   planner: "sensor.example_planner",
