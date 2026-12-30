@@ -1013,3 +1013,30 @@ dialog::backdrop {
     padding: 6px;
   }
 }
+
+.scene,
+.scene.big {
+  background: var(--card);
+}
+.sceneBar > button,
+.switcher {
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  color: var(--fg);
+  border-radius: var(--btn);
+}
+.switcher button {
+  color: var(--fg);
+  border-radius: var(--btn);
+}
+.switcher button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.solar {
+  background-color: var(--card);
+}
+.pin:not(.on, .unavailable, .unknown) {
+  background: var(--card);
+  color: var(--fg);
+  border-color: var(--edge);
+}

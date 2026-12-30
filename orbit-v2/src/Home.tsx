@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import type { Profile } from "./profile";
+import { Personal } from "./Personal";
 import { settings } from "./settings";
 import { memo, useState } from "react";
 import {
@@ -98,8 +101,8 @@ const Marker = memo(function Marker({
     </button>
   );
 });
-function HouseView() {
-  const [plan, setPlan] = useState(false),
+function HouseView({ floor = false }: { floor?: boolean }) {
+  const [plan, setPlan] = useState(floor),
     [big, setBig] = useState(false);
   const map = useEntity(mapId)?.state || settings.pins,
     sun = useEntity("sun.sun"),
@@ -174,7 +177,7 @@ function roomSummary(group: string[]) {
       : "Unavailable",
   };
 }
-export function Lighting() {
+export function Lighting({ order = Object.keys(rooms) }: { order?: string[] }) {
   const { watts, known } = useCounts(),
     { write } = useSession();
   return (
@@ -187,7 +190,8 @@ export function Lighting() {
         </span>
       </div>
       <div className="roomGrid">
-        {Object.entries(rooms).map(([name, list]) => {
+        {order.map((name) => {
+          const list = rooms[name as keyof typeof rooms];
           const { count, label } = roomSummary(list);
           return (
             <button
@@ -356,7 +360,7 @@ export function Air() {
     </article>
   );
 }
-export function Energy() {
+export function Energy({ profile }: { profile: Profile }) {
   const stats = useHistory(),
     { watts, known } = useCounts();
   return (
@@ -380,20 +384,20 @@ export function Energy() {
           refreshes every five minutes.
         </small>
       </article>
-      <Lighting />
+      <Lighting order={profile.rooms} />
       <Air />
     </div>
   );
 }
-export default function Home() {
+export default function Home({ profile: p }: { profile: Profile }) {
   const go = useGo();
-  return (
-    <div className="overview">
-      <HouseView />
-      <Lighting />
-      <SolarPanel />
-      <Summary />
-      <Air />
+  const cards: Record<string, React.ReactNode> = {
+    scene: <HouseView key={String(p.plan)} floor={p.plan} />,
+    lights: <Lighting order={p.rooms} />,
+    solar: <SolarPanel />,
+    stats: <Summary />,
+    air: <Air />,
+    ask: (
       <button className="panel ask" onClick={() => go("Jarvis")}>
         <span>
           <b>Ask Jarvis</b>
@@ -401,6 +405,27 @@ export default function Home() {
         </span>
         <ArrowUpRight />
       </button>
+    ),
+  };
+  if (!p.custom)
+    return (
+      <div className="overview">
+        {Object.entries(cards).map(([k, v]) => (
+          <Fragment key={k}>{v}</Fragment>
+        ))}
+      </div>
+    );
+  return (
+    <div className="customHome">
+      {p.widgets.map((x) => (
+        <div
+          className={p.wide.includes(x) ? "widget wide" : "widget"}
+          data-widget={x}
+          key={x}
+        >
+          {cards[x] || <Personal kind={x} p={p} />}
+        </div>
+      ))}
     </div>
   );
 }

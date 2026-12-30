@@ -1,8 +1,21 @@
-# Orbit Home 2.1
+# Orbit Home 2.2
 
-A React and TypeScript dashboard for Home Assistant. Version 2.1 brings Family, Garden, Contents and Cameras into the dashboard without loading the original tool pages in separate frames. The optional Budget app still runs separately.
+A React and TypeScript dashboard for Home Assistant. Version 2.2 adds a personal dashboard designer. Orbit brings Family, Garden, Contents and Cameras into the dashboard without loading the original tool pages in separate frames. The optional Budget app still runs separately.
 
 **Live controls are enabled when Home Assistant connects.** The extra preview lock is gone. Home Assistant account permissions still apply. A disconnect disables service calls and clears cached queries. Test with a restricted account before adding the dashboard to a shared display.
+
+## Personalise your dashboard
+
+Open **House → Design** or **Settings → Design dashboard**. The original theme layout stays in place until you customise the widgets.
+
+- **Widgets** lets you add or remove tiles, drag the grips or use the arrows, and expand a tile across a row. On phones, use Preview to check the stacked order.
+- **Favourites** lets you pin lights, fans, switches and page shortcuts.
+- **Profile** lets you choose a theme, greeting name, optional photo, spacing and initial house view.
+- **Order** changes the room and page order. House stays first. The next three pages appear in the mobile bar.
+
+Choose **Save design** to sync through Home Assistant. **Cancel** discards edits. **Restore theme layout** returns the widget grid to its theme defaults once saved. Devices signed in to the same account share a design, including the optional cropped photo. Use separate accounts for separate profiles. Hiding a widget does not change permissions.
+
+The six standard widgets cover the house view, lighting, solar, summary, air purifier and Jarvis. Add favourite devices, shortcuts, weather, lighting energy, Family tasks or Coming up. Tasks needs Family Hub. Coming up expects a planner sensor with a timestamp state and an events attribute containing title, day, at and until (Unix seconds). The optional Budget app can follow the selected theme through the orbitTheme query parameter and orbit:theme messages. Validate the sending origin before accepting messages in your app.
 
 ## Install or upgrade
 
@@ -17,11 +30,11 @@ npm run build
 node smoke.mjs
 ```
 
-Run these tests before customising the example settings. The browser test intercepts requests and uses synthetic data. It checks six themes across ten widths, seven Family tabs, Garden journal creation, Contents editing, camera controls, live updates, history request deduplication, a group command, Assist and disconnection.
+Run these tests before customising the example settings. The browser test intercepts requests and uses synthetic data. It checks six themes across ten widths, seven Family tabs, Garden journal creation, Contents editing, camera controls, live updates, history request deduplication, a group command, Assist, disconnection, designer layouts, account switching and conflicting edits.
 
 3. Edit [settings.ts](src/settings.ts) in a private working copy. Replace the fictional IDs or remove unused entries. Run `npm run build` again.
 4. Back up any existing installation. Copy the contents of `dist` into the web folder named `orbit-v2` beside the original `orbit` folder. Copy assets first and replace the index last. No Node server is needed.
-5. In Home Assistant, create or update a Webpage dashboard pointing to `/local/orbit-v2/index.html?v=2.1.0`. Open it through the same Home Assistant origin. Verify your devices and permissions before choosing a default dashboard.
+5. In Home Assistant, create or update a Webpage dashboard pointing to `/local/orbit-v2/index.html?v=2.2.0`. Open it through the same Home Assistant origin. Verify your devices and permissions before choosing a default dashboard.
 
 To roll back, select the original dashboard or restore the previous files and Webpage URL. Saved edits and device actions persist.
 

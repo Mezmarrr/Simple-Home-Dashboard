@@ -1,3 +1,6 @@
+import { useProfile } from "./profile";
+import { Avatar } from "./Personal";
+import "./designer.css";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { client } from "./queries";
 import {
@@ -11,6 +14,7 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  LayoutDashboard,
   House,
   CalendarDays,
   Flower2,
@@ -55,9 +59,9 @@ const labels = [
   "Lagoon · instruments",
   "Twilight · tiles first",
 ];
-const primary = ["House", "Family", "Cameras", "Jarvis"];
+const Designer = lazy(() => import("./Designer"));
 const date = (format: Intl.DateTimeFormatOptions) =>
-  new Date().toLocaleString("en", { ...format });
+  new Date().toLocaleString(undefined, format);
 const original = "../orbit/index.html";
 class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
   state = { broken: false };
@@ -79,28 +83,31 @@ class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
 }
 function App() {
   const { status, user } = useSession();
+  const { profile, save, ready, saving, error, retry } = useProfile();
+  const primary = profile.nav.slice(0, 4);
+  const [editing, edit] = useState(false),
+    [problem, issue] = useState("");
+  const hour = Number(date({ hour: "2-digit", hourCycle: "h23" })),
+    greeting =
+      hour < 12
+        ? "Good morning"
+        : hour < 18
+          ? "Good afternoon"
+          : "Good evening";
   const [page, go] = useState("House"),
     [modal, open] = useState(""),
     [theme, paint] = useState("Orbit"),
-    [saved, setSaved] = useState("Orbit"),
     [alert, tell] = useState("");
+  useEffect(() => {
+    const appearance = () => open("Appearance");
+    window.addEventListener("orbit:appearance", appearance);
+    return () => window.removeEventListener("orbit:appearance", appearance);
+  }, []);
   const dlg = useRef<HTMLDialogElement>(null);
   const [, tick] = useState(0);
-  const key = "orbit2.look." + user;
   useEffect(() => {
-    if (user) {
-      try {
-        const pref =
-          localStorage.getItem(key) ||
-          localStorage.getItem("orbit.look." + user) ||
-          "orbit";
-        const t =
-          themes.find((x) => x.toLowerCase() === pref.toLowerCase()) || "Orbit";
-        setSaved(t);
-        paint(t);
-      } catch {}
-    }
-  }, [key, user]);
+    if (modal !== "Appearance") paint(profile.theme);
+  }, [profile.theme, modal]);
   useEffect(() => {
     let timer = 0;
     const show = (e: Event) => {
@@ -124,7 +131,11 @@ function App() {
     window.scrollTo(0, 0);
   }, [page]);
   useEffect(() => {
-    if (status !== "Live") go("House");
+    if (status !== "Live") {
+      go("House");
+      edit(false);
+      open("");
+    }
   }, [status]);
   function navigate(p: string) {
     go(p);
@@ -148,16 +159,16 @@ function App() {
   };
   return (
     <Go.Provider value={navigate}>
-      <div className="app" data-theme={theme}>
+      <div className="app" data-theme={theme} data-compact={profile.compact}>
         <aside className="sidebar">
           <div className="brand">
             <Orbit />
             <span>
-              Orbit <b>2.1</b>
+              Orbit <b>2.2</b>
             </span>
           </div>
           <nav>
-            {Object.keys(pages).map(link)}
+            {profile.nav.map(link)}
             <button
               className="more navItem"
               aria-current={!primary.includes(page) ? "page" : undefined}
@@ -176,9 +187,18 @@ function App() {
           <header>
             <div>
               <div className="eyebrow">
-                ORBIT HOME <span>2.1</span>
+                ORBIT HOME <span>2.2</span>
               </div>
-              <h1>{page === "House" ? "Home overview" : page}</h1>
+              <div className="titleRow">
+                {page === "House" && <Avatar p={profile} />}
+                <h1>
+                  {page === "House"
+                    ? profile.name
+                      ? greeting + ", " + profile.name
+                      : "Home overview"
+                    : page}
+                </h1>
+              </div>
               <small>
                 {date({ weekday: "long", day: "numeric", month: "long" })} ·{" "}
                 {date({ hour: "numeric", minute: "2-digit" })}
@@ -188,7 +208,19 @@ function App() {
               <span className={"status " + (status === "Live" ? "live" : "")}>
                 {status}
               </span>
-              <button onClick={() => open("Appearance")}>
+              {page === "House" && (
+                <button disabled={!ready} onClick={() => edit(true)}>
+                  <LayoutDashboard />
+                  Design
+                </button>
+              )}
+              <button
+                disabled={!ready}
+                onClick={() => {
+                  issue("");
+                  open("Appearance");
+                }}
+              >
                 <Palette />
                 {theme}
               </button>
@@ -220,12 +252,18 @@ function App() {
               )}
             </article>
           )}
+          {error && (
+            <p role="alert">
+              Could not sync your profile.{" "}
+              <button onClick={() => retry()}>Retry</button>
+            </p>
+          )}
           <Boundary key={page}>
             <Suspense fallback={<p>Opening {page}…</p>}>
               {page === "House" ? (
-                <Home />
+                <Home profile={profile} />
               ) : page === "Energy" ? (
-                <Energy />
+                <Energy profile={profile} />
               ) : page === "Servers" ? (
                 <Servers />
               ) : page === "Jarvis" ? (
@@ -235,10 +273,19 @@ function App() {
                   <article className="panel">
                     <h2>Dashboard settings</h2>
                     <p>
-                      Themes save separately for this version. Changes to shared
-                      data and devices are real.
+                      Personalise your House widgets, favourites and navigation
+                      across devices.
                     </p>
-                    <button onClick={() => open("Appearance")}>
+                    <button disabled={!ready} onClick={() => edit(true)}>
+                      Design dashboard
+                    </button>{" "}
+                    <button
+                      disabled={!ready}
+                      onClick={() => {
+                        issue("");
+                        open("Appearance");
+                      }}
+                    >
                       Appearance
                     </button>{" "}
                   </article>
@@ -254,15 +301,33 @@ function App() {
                   </article>
                 </div>
               ) : status === "Live" ? (
-                <Workspace key={page} page={page} />
+                <Workspace theme={theme} key={page} page={page} />
               ) : null}
             </Suspense>
           </Boundary>
         </main>
+        {editing && (
+          <Boundary>
+            <Suspense fallback={<div className="toast">Opening designer…</div>}>
+              <Designer
+                key={user}
+                initial={profile}
+                close={() => edit(false)}
+                saving={saving}
+                save={async (p) => {
+                  await save(p);
+                  edit(false);
+                  tell("Design saved");
+                  setTimeout(() => tell(""), 2400);
+                }}
+              />
+            </Suspense>
+          </Boundary>
+        )}
         <dialog
           ref={dlg}
           onCancel={() => {
-            paint(saved);
+            paint(profile.theme);
             open("");
           }}
         >
@@ -271,7 +336,7 @@ function App() {
             <button
               aria-label="Close"
               onClick={() => {
-                paint(saved);
+                paint(profile.theme);
                 open("");
               }}
             >
@@ -280,13 +345,11 @@ function App() {
           </div>
           {modal === "More pages" ? (
             <div className="choices">
-              {Object.keys(pages)
-                .filter((p) => !primary.includes(p))
-                .map(link)}
+              {profile.nav.filter((p) => !primary.includes(p)).map(link)}
             </div>
           ) : modal === "Appearance" ? (
             <>
-              <p>Preview a layout. Your original dashboard stays unchanged.</p>
+              <p>Save a theme for this account across devices.</p>
               <div className="choices">
                 {themes.map((t, i) => (
                   <button
@@ -301,16 +364,19 @@ function App() {
                   </button>
                 ))}
               </div>
+              {problem && <p role="alert">{problem}</p>}
               <button
                 className="accent"
-                onClick={() => {
+                disabled={saving}
+                onClick={async () => {
                   try {
-                    if (user) localStorage.setItem(key, theme);
-                  } catch {
-                    tell("Storage unavailable");
+                    await save({ ...profile, theme });
+                    open("");
+                  } catch (e) {
+                    issue(
+                      e instanceof Error ? e.message : "Could not save theme.",
+                    );
                   }
-                  setSaved(theme);
-                  open("");
                 }}
               >
                 Use {theme}

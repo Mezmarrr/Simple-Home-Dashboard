@@ -1,14 +1,24 @@
-import { lazy, useState } from "react";
+import { lazy, useState, useEffect, useRef } from "react";
 import { settings } from "./settings";
 const Tools = lazy(() => import("./Tools"));
-function Budget({ url }: { url?: string }) {
+function Budget({ url, theme }: { url?: string; theme: string }) {
   const [open, set] = useState(false);
-  let dest;
+  let dest: string | undefined;
   try {
     const u = new URL(url || "");
     if (/^https?:$/.test(u.protocol) && !u.username && !u.password)
       dest = u.origin;
   } catch {}
+  const frame = useRef<HTMLIFrameElement>(null);
+  const initialTheme = useRef(theme);
+  const sync = () => {
+    if (dest)
+      frame.current?.contentWindow?.postMessage(
+        { type: "orbit:theme", theme },
+        dest,
+      );
+  };
+  useEffect(sync, [theme, open, dest]);
   return (
     <article className="panel">
       <h2>Household budget</h2>
@@ -25,7 +35,17 @@ function Budget({ url }: { url?: string }) {
             {open ? "Close" : "Show here"}
           </button>
           {open && (
-            <iframe title="Budget" className="tools" src={dest + "/?embed=1"} />
+            <iframe
+              ref={frame}
+              onLoad={sync}
+              title="Budget"
+              className="tools"
+              src={
+                dest +
+                "/?embed=1&orbitTheme=" +
+                encodeURIComponent(initialTheme.current)
+              }
+            />
           )}
         </>
       ) : (
@@ -34,9 +54,15 @@ function Budget({ url }: { url?: string }) {
     </article>
   );
 }
-export default function Workspace({ page }: { page: string }) {
+export default function Workspace({
+  page,
+  theme,
+}: {
+  page: string;
+  theme: string;
+}) {
   return page === "Budget" ? (
-    <Budget url={settings.budget} />
+    <Budget theme={theme} url={settings.budget} />
   ) : (
     <Tools page={page} />
   );

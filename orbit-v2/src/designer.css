@@ -1,0 +1,442 @@
+.titleRow,
+.designHead,
+.designFoot,
+.designTabs,
+.sortRow,
+.upload,
+.designPreview > .line b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.titleRow h1,
+.titleRow,
+.designHead h2,
+.designPreview h2,
+.sortRow span,
+.quickGrid span,
+.deviceList span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+header > div:first-child {
+  min-width: 0;
+}
+.portrait {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 50%;
+  font-weight: 650;
+}
+.customHome,
+.quickGrid,
+.addGrid,
+.editGrid,
+.sortList,
+.deviceList {
+  display: grid;
+  gap: var(--gap, 14px);
+  min-width: 0;
+}
+.customHome,
+.addGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.widget {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.widget.wide,
+.widget:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.widget > .panel,
+.widget > .summaries {
+  width: 100%;
+  flex: 1;
+}
+.widget:has(.big) {
+  container-type: normal;
+}
+.app[data-theme] .widget .summaries {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (min-width:680px) {
+  .app[data-theme] .widget .summaries {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.quickGrid {
+  margin-top: 16px;
+  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.quickGrid button {
+  min-height: 56px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.quickGrid button svg {
+  flex: none;
+}
+.quickGrid button small {
+  display: block;
+  color: inherit;
+}
+.app[data-compact="true"],
+.designer[data-compact="true"] {
+  --gap: 10px;
+}
+.app[data-compact="true"] main .panel:not(.scene),
+.designer[data-compact="true"] .panel:not(.scene) {
+  padding: 13px;
+}
+.app[data-compact="true"] header {
+  margin-bottom: 14px;
+}
+.app[data-compact="true"] .roomGrid button {
+  padding-block: 8px;
+  min-height: 52px;
+}
+dialog.designer {
+  --gap: 14px;
+  margin: auto;
+  padding: 0;
+  width: min(1360px, 96vw);
+  height: min(900px, 94dvh);
+  max-height: 96dvh;
+  max-width: 100vw;
+  background: var(--card);
+  color: var(--fg);
+  overflow: hidden;
+  box-shadow: 0 28px 80px #0004;
+}
+dialog.designer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.designer::backdrop {
+  background: #07101bc2;
+  backdrop-filter: blur(4px);
+}
+.designHead,
+.designFoot {
+  justify-content: space-between;
+  padding: 15px 22px;
+  flex: none;
+}
+.designHead {
+  border-bottom: 1px solid var(--edge);
+}
+.designHead small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.designHead h2 {
+  font-size: 24px;
+  margin-top: 4px;
+}
+.designFoot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--edge);
+}
+.designFoot .swapPreview {
+  display: none;
+}
+.designer .editGrid {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+  grid-template-columns: minmax(375px, 410px) minmax(0, 1fr);
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.designTabs {
+  border-bottom: 1px solid var(--edge);
+  padding: 10px;
+  gap: 3px;
+}
+.designTabs button {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  padding: 8px 2px;
+  background: none;
+  color: var(--muted);
+}
+.designer svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.designer
+  :is(.designTabs, .sortRow, .addGrid, .deviceList)
+  button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.designBody,
+.designPreview {
+  padding: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+  min-height: 0;
+}
+.designBody {
+  flex: 1;
+  scrollbar-width: thin;
+}
+.designBody h3 {
+  font-size: 17px;
+  margin: 22px 0 10px;
+}
+.designBody h3:first-child {
+  margin-top: 0;
+}
+.designBody p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.designBody label {
+  display: block;
+  font-size: 14px;
+}
+.designBody input:not([type="file"]) {
+  display: block;
+  width: 100%;
+  margin: 6px 0 14px;
+}
+.designBody .upload {
+  display: inline-flex;
+  position: relative;
+  background: var(--tint);
+  color: var(--fg);
+  border-radius: var(--btn);
+  padding: 10px;
+  overflow: hidden;
+  min-height: 44px;
+}
+.upload input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 2px solid var(--accent);
+}
+.sortList,
+.deviceList,
+.addGrid {
+  gap: 7px;
+}
+.sortRow {
+  gap: 1px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  min-height: 62px;
+  padding: 4px;
+  border-radius: min(17px, var(--btn));
+}
+.sortRow.drop {
+  background: var(--soft, var(--tint));
+  border-color: var(--accent);
+  box-shadow: inset 0 2px var(--accent);
+}
+.sortRow span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sortRow small,
+.deviceList small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+.sortRow button {
+  width: 40px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--fg);
+  background: transparent;
+}
+.sortRow button:disabled {
+  opacity: 0.25;
+}
+.sortRow .grip {
+  touch-action: none;
+  cursor: grab;
+  color: var(--muted);
+}
+.sortRow .grip:active {
+  cursor: grabbing;
+}
+.addGrid button,
+.deviceList button {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px;
+  font-size: 13px;
+}
+.designBody .addGrid [data-theme] {
+  background: var(--tint);
+  color: var(--fg);
+  border: 1px solid var(--edge);
+}
+.resetDesign {
+  margin-top: 16px;
+}
+.designPreview {
+  background: var(--bg);
+  border-left: 1px solid var(--edge);
+  container-type: inline-size;
+}
+.designPreview > .line {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+.previewInner > .wrap {
+  margin-bottom: 16px;
+}
+.previewInner {
+  pointer-events: none;
+}
+.designer .previewInner .overview,
+.designer .previewInner .customHome {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: none;
+}
+.designer .previewInner .overview > * {
+  grid-area: auto;
+}
+.designer .previewInner .overview > .scene,
+.designer .previewInner .overview > .summaries {
+  grid-column: 1/-1;
+}
+.designer .previewInner .roomGrid button {
+  padding: 7px;
+  gap: 5px;
+  font-size: 13px;
+}
+.designer .previewInner .roomGrid button span {
+  width: auto;
+}
+.designer .previewInner .roomGrid i {
+  display: none;
+}
+.designer [role="alert"] {
+  padding: 8px 16px;
+  margin: 0;
+  background: var(--tint);
+  color: var(--fg);
+}
+@container (max-width:700px) {
+  .designer .previewInner .overview,
+  .designer .previewInner .customHome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app[data-theme] .designer .summaries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 980px) {
+  dialog.designer {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .designer .editGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editGrid[data-preview="false"] .designPreview,
+  .editGrid[data-preview="true"] .controls {
+    display: none;
+  }
+  .designHead,
+  .designFoot {
+    padding: 10px 14px;
+  }
+  .designHead {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .designHead h2 {
+    font-size: 21px;
+  }
+  .designFoot {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .designFoot button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .designFoot .swapPreview {
+    display: inline-flex;
+    margin-right: auto;
+  }
+  .designBody,
+  .designPreview {
+    padding: 14px;
+  }
+  .sortRow button {
+    width: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .customHome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .titleRow h1 {
+    font-size: clamp(23px, 6.7vw, 32px);
+  }
+}
+@media (max-width: 380px) {
+  .designBody {
+    padding: 10px;
+  }
+  .designTabs button {
+    font-size: 11px;
+  }
+  .sortRow button {
+    width: 36px;
+  }
+  .sortRow span {
+    font-size: 12px;
+  }
+  .designFoot button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .designFoot button svg {
+    display: none;
+  }
+  .addGrid button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

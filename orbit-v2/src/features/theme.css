@@ -1,0 +1,228 @@
+/* The host inherits the dashboard's palette. Map the older control names locally. */
+:host {
+  color-scheme: inherit;
+  color: var(--fg);
+  --panel: var(--card);
+  --panel2: var(--tint);
+  --line: var(--edge);
+  --text: var(--fg);
+  --emphasis: color-mix(in srgb, var(--accent) 38%, var(--fg));
+  --sage: var(--emphasis);
+  --gold: var(--emphasis);
+  --orange: var(--emphasis);
+  --blue: var(--emphasis);
+  --soft: color-mix(in srgb, var(--accent) 15%, var(--card));
+  --contrast: var(--ink);
+}
+.surface {
+  color: var(--fg);
+  font-family: inherit;
+  accent-color: var(--accent);
+}
+.surface :is(h2, h3, .cwbar strong) {
+  font-family: var(--head);
+}
+.surface :focus-visible {
+  outline: 2px solid var(--emphasis);
+  outline-offset: 2px;
+}
+#cw40,
+#garden,
+#gardenForm,
+#calendar,
+#contents,
+#itemDlg {
+  color: var(--fg);
+  font-family: inherit;
+}
+#cw40,
+#calendar,
+#itemDlg,
+#gardenForm,
+#garden article,
+#contents .card,
+#contents .item {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--round);
+  box-shadow: 0 6px 20px #00000008;
+}
+#cw40 .cwcard {
+  background: var(--tint);
+  border-color: var(--edge);
+  border-radius: calc(var(--round) * 0.7);
+}
+#cw40 .cwscreen {
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--edge) 42%, transparent) 1px,
+        transparent 1px
+      )
+      0 0/32px 32px,
+    linear-gradient(
+        color-mix(in srgb, var(--edge) 42%, transparent) 1px,
+        transparent 1px
+      )
+      0 0/32px 32px,
+    var(--card);
+}
+#cw40 :is(label, .cwnote),
+#garden :is(p, footer, small, .gfilters label),
+#contents .section-intro p {
+  color: var(--muted);
+}
+#cw40 :is(button, select),
+#garden button,
+#gardenForm button,
+#itemDlg :is(.btn, button),
+#contents button:not(.item) {
+  background: var(--tint);
+  border-color: var(--edge);
+  color: var(--fg);
+  border-radius: var(--btn);
+  box-shadow: none;
+}
+#cw40 .cwfoot button {
+  background: var(--card);
+}
+#cw40 input,
+#garden .gcheck input,
+#calendar #hForm .kPick input {
+  accent-color: var(--accent);
+}
+#cw40 .cwplay {
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  color: var(--emphasis);
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+#cw40 .cwstatus {
+  background: var(--tint);
+  color: var(--fg);
+  border: 1px solid var(--edge);
+  border-radius: var(--btn);
+}
+#cw40.cwfocus,
+#cw40 .cwlarge {
+  background: var(--bg);
+  border-radius: 0;
+}
+#cw40 .cwlive .cwstatus:before {
+  color: inherit;
+}
+#garden,
+#gardenForm {
+  --mint: var(--emphasis);
+}
+#garden .gbanner,
+#calendar .hHero,
+#garden article.in {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--accent) 23%, transparent),
+      transparent 67%
+    ),
+    var(--tint);
+  border: 1px solid var(--edge);
+  color: var(--fg);
+  border-radius: var(--round);
+}
+#garden :is(h2, h3, h4, b, .gcheck),
+#calendar .hHero :is(h2, p, small),
+#contents .section-intro h2 {
+  color: var(--fg);
+}
+#garden .in small,
+#garden summary,
+#garden a,
+#contents .inv-group h3 {
+  color: var(--emphasis);
+}
+#calendar {
+  --paper: var(--card);
+  --ink: var(--fg);
+  --sub: var(--muted);
+  --rule: var(--edge);
+  --wash: var(--tint);
+  --now: var(--emphasis);
+}
+#calendar #hTabs {
+  background: var(--tint);
+}
+#calendar #hTabs button {
+  color: var(--fg);
+  background: transparent;
+  border-radius: var(--btn);
+}
+#calendar .hPanel,
+#calendar dialog {
+  border-radius: calc(var(--round) * 0.75);
+}
+#calendar .hMeal {
+  background: var(--soft);
+  color: var(--fg);
+}
+#calendar #hTabs button[aria-pressed="true"],
+#calendar .hPrimary,
+#calendar .hDone .hCheck,
+#calendar #cAdd,
+#calendar #cSave,
+#calendar #cNew,
+#calendar #cModes button[aria-pressed="true"],
+#cw40 .cwgo,
+#cw40 .cwlive .cwstatus,
+#garden button.hot,
+#gardenForm .hot,
+#contents #invAdd,
+#contents .chips button[aria-pressed="true"],
+#itemDlg #itemSave {
+  background: var(--accent);
+  color: var(--contrast);
+  border-color: var(--accent);
+  border-radius: var(--btn);
+}
+#contents .chips button[aria-pressed="true"] small {
+  color: inherit;
+}
+#calendar :is(input:not([type="checkbox"]), textarea, select),
+#garden .gfilters :is(input, select),
+#gardenForm :is(input, select),
+#contents input,
+#itemDlg :is(input, textarea, select) {
+  color-scheme: inherit;
+  background: var(--tint);
+  border-color: var(--edge);
+  color: var(--fg);
+  border-radius: min(var(--btn), 13px);
+}
+#contents .tag.ok,
+#contents .tag.warn {
+  color: var(--emphasis);
+  border-color: var(--edge);
+}
+#itemDlg .thumb {
+  background: var(--tint);
+}
+#cw40 button:enabled:hover,
+#garden button:hover,
+#contents .item:hover,
+#itemDlg .btn:hover {
+  background: var(--soft);
+  color: var(--fg);
+  border-color: var(--emphasis);
+}
+#cw40 .cwbar strong,
+#garden :is(h2, h3),
+#calendar .hHero h2,
+#contents h2,
+#itemDlg h2 {
+  font-family: var(--head);
+}

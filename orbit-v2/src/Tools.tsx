@@ -1,3 +1,4 @@
+import theme from "./features/theme.css?inline";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { settings } from "./settings";
@@ -48,7 +49,7 @@ export default function Tools({ page }: { page: string }) {
       {root ? (
         createPortal(
           <>
-            <style>{base + orbit + styles[page] + layout}</style>
+            <style>{base + orbit + styles[page] + layout + theme}</style>
             <div className="surface">
               <main>
                 <Panel />

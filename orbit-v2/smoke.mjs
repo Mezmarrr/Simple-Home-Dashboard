@@ -10,18 +10,19 @@ try {
     if (m.type() === "error") console.log(m.text().slice(0, 220));
   });
   const shell = `<style>*{margin:0}iframe{width:100vw;height:100vh;border:none}</style><home-assistant></home-assistant><script>
-window.calls=[];const ts=Date.now()/1000, a={}, listeners={}
+window.pref=JSON.parse(sessionStorage.getItem('qa-profile')||'null');window.calls=[];const ts=Date.now()/1000, a={}, listeners={}
 const set=(id,s,attrs={})=>a[id]={s,a:attrs,c:'id',lc:ts}
 set('calendar.example','off',{supported_features:7})
 set('sun.sun','above_horizon',{next_setting:new Date().toISOString()})
 for(const id of ['one','two','three','four'])set('light.example_'+id,'on')
 set('camera.example','idle')
-document.querySelector('home-assistant').hass={auth:{accessToken:'mock'},user:{id:'qa'},connection:{haVersion:'2026.6.2',connected:true,
+document.querySelector('home-assistant').hass={auth:{accessToken:'mock'},user:{id:sessionStorage.getItem('account')||'qa'},connection:{haVersion:'2026.6.2',connected:true,
  addEventListener(k,f){(listeners[k]??=[]).push(f)},removeEventListener(){},
  async subscribeMessage(f,m){calls.push(m);if(m.type==='subscribe_entities'){window.push=f;setTimeout(()=>f({a}),20)}
  if(m.type==='assist_pipeline/run')setTimeout(()=>f({type:'intent-end',data:{intent_output:{response:{speech:{plain:{speech:'Sample answer'}}}}}}),40)
  return async()=>{}},
  async sendMessagePromise(m){calls.push(m)
+  if(m.key==='orbit_home_22'){if(document.querySelector('home-assistant').hass.user.id!=='qa')return {value:null};if(m.type==='frontend/set_user_data')window.pref=structuredClone(m.value);return {value:window.pref}}
  if(m.type==='history/history_during_period')return Object.fromEntries(m.entity_ids.map(id=>[id,[{lu:ts-600,s:'on'},{lu:ts-100,s:'off'}]]))
  if(m.type==='frontend/get_user_data'&&m.key==='orbit_garden')return {value:window.garden||null}
  if(m.type==='frontend/set_user_data'&&m.key==='orbit_garden'){window.garden=structuredClone(m.value);return {}}
@@ -47,7 +48,7 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
   });
   p.setDefaultTimeout(4000);
   await p.goto("http://localhost/");
-  const frame = p.frames()[1],
+  let frame = p.frames()[1],
     l = (s) => frame.locator(s);
   await l(".status.live").waitFor();
   assert.equal(await l(".pin").count(), 4);
@@ -210,6 +211,162 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
       assert.equal(await l("iframe").count(), 0);
     }
   }
+  await l("nav").getByText("House", { exact: true }).click();
+
+  const btn = (title) =>
+    l(".designer button").getByText(title, { exact: true });
+  const editPage = async () => {
+    await l(".actions button").getByText("Design").click();
+    await l(".designer[open]").waitFor();
+  };
+  const overflow = async () =>
+    frame.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          ".designer,.designBody,.designPreview,.sortRow,.designFoot,.designTabs,.widget,.actions,.customHome",
+        ),
+      ]
+        .filter((x) => x.clientWidth && x.scrollWidth > x.clientWidth + 2)
+        .map((x) => x.className + ":" + (x.scrollWidth - x.clientWidth)),
+    );
+  const ds = l(".designer");
+  const before = await p.evaluate(
+    () => calls.filter((x) => x.type === "call_service").length,
+  );
+  await editPage();
+
+  const grip = async (name) =>
+    ds.locator('[title="Drag ' + name + '"]').boundingBox();
+  const startBox = await grip("House view"),
+    endBox = await grip("Lighting");
+  await p.mouse.move(startBox.x + 15, startBox.y + 20);
+  await p.mouse.down();
+  await p.mouse.move(endBox.x + 15, endBox.y + 20, { steps: 7 });
+  await p.mouse.up();
+  await ds.locator("[data-row=lights]:first-child").waitFor({ timeout: 2000 });
+  await ds.locator('[title="Move House view up"]').click();
+  await btn("Profile").click();
+  await ds
+    .locator("input[type=file]")
+    .setInputFiles({
+      name: "sample.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(
+        await p.evaluate(
+          () => document.createElement("canvas").toDataURL().split(",")[1],
+        ),
+        "base64",
+      ),
+    });
+  await ds.locator("img.portrait").first().waitFor();
+
+  await ds
+    .locator("input[type=text],input[placeholder^=Leave]")
+    .fill("Sample user");
+  await btn("Start on floor plan").click();
+  await btn("Compact spacing").click();
+  await btn("Favourites").click();
+  await ds.locator("input[type=search]").fill("light.example");
+  await ds.locator(".deviceList button").first().click();
+  await btn("Order").click();
+  await ds.locator('[title="Move Garden up"]').click();
+  await ds.locator('[title="Move Studio up"]').click();
+  await btn("Widgets").click();
+  await ds.locator('[title="Move Favourite devices down"]').click();
+  await ds.locator('[title="Full width · Lighting"]').click();
+  for (const x of [
+    "Weather",
+    "Page shortcuts",
+    "Family tasks",
+    "Coming up",
+    "Lighting energy",
+  ])
+    await ds.locator(".addGrid button").getByText(x, { exact: true }).click();
+  assert.equal(await ds.locator(".sortRow").count(), 12);
+  for (const width of [320, 390, 430, 768, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 800 });
+    for (const section of ["Widgets", "Order", "Favourites", "Profile"]) {
+      await btn(section).click();
+      const bad = await overflow();
+      if (bad.length) failed.push([width, section, bad]);
+    }
+    for (let i = 0; i < 6; i++) {
+      await ds.locator("button[data-theme]").nth(i).click();
+      if (width <= 980) await ds.locator(".swapPreview").click();
+      const bad = await overflow();
+      if (bad.length) failed.push([width, i, bad]);
+      if (width <= 980) await ds.locator(".swapPreview").click();
+    }
+  }
+  console.log("Designer layouts", JSON.stringify(failed.slice(0, 4)));
+  await btn("Save design").click();
+  await l(".designer").waitFor({ state: "detached" });
+  assert.equal(await l(".customHome .widget").count(), 12);
+  assert.equal(await l(".widget.wide[data-widget=lights]").count(), 1);
+  assert.match(await l("header h1").innerText(), /Sample user/);
+  assert.equal(await l("main .sceneBody img").count(), 3);
+  assert.equal(
+    await p.evaluate(
+      () => calls.filter((x) => x.type === "call_service").length,
+    ),
+    before,
+  );
+
+  for (const id of ["other", "qa"]) {
+    await p.evaluate((id) => {
+      sessionStorage.setItem("account", id);
+      sessionStorage.setItem("qa-profile", JSON.stringify(window.pref));
+    }, id);
+    await p.reload();
+    frame = p.frames()[1];
+    await l(".actions button:enabled")
+      .first()
+      .waitFor({ timeout: 5000 })
+      .catch(async (err) => {
+        console.log(
+          id,
+          (await l("body").innerText()).slice(0, 180),
+          failed.slice(-2),
+        );
+        throw err;
+      });
+    assert.equal(await l(".widget").count(), id === "qa" ? 12 : 0);
+    assert.equal((await l("img.portrait").count()) > 0, id === "qa");
+  }
+  console.log("Drag, avatar, account separation and reload passed");
+  for (const width of [320, 390, 768, 981, 1360]) {
+    await p.setViewportSize({ width, height: 800 });
+    for (let i = 0; i < 6; i++) {
+      await l(".actions button").last().click();
+      await l("dialog .choices button").nth(i).click();
+      await l("dialog .accent").click();
+      await l("dialog[open]").waitFor({ state: "hidden" });
+      const bad = await overflow();
+      if (bad.length) failed.push([width, i, bad]);
+      assert.equal(await l(".widget").count(), 12);
+    }
+  }
+  await editPage();
+  await btn("Restore theme layout").click();
+  await btn("Cancel").click();
+  assert.equal(await l(".widget").count(), 12);
+  await editPage();
+  await p.evaluate(() => {
+    window.pref = { ...window.pref, revision: "changed" };
+  });
+  await btn("Save design").click();
+  await l(".designer [role=alert]").waitFor();
+  await btn("Cancel").click();
+  await editPage();
+  await btn("Restore theme layout").click();
+  await btn("Save design").click();
+  await l(".designer").waitFor({ state: "detached" });
+  assert.equal(await l(".overview").count(), 1);
+  console.log(
+    "All widgets, cancellation, conflict detection and reset",
+    JSON.stringify(failed.slice(-3)),
+  );
+
   await l("nav").getByText("Jarvis").click();
   await l("form input").fill("Hello");
   await l("form button").click();
