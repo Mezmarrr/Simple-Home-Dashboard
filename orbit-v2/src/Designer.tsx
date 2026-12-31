@@ -167,17 +167,19 @@ async function thumbnail(file: File) {
 }
 export default function Designer({
   initial,
+  roomStart,
   save,
   close,
   saving,
 }: {
   initial: Profile;
+  roomStart: boolean;
   save: (p: Profile) => Promise<void>;
   close: () => void;
   saving: boolean;
 }) {
   const [p, set] = useState(initial),
-    [section, tab] = useState(0),
+    [section, tab] = useState(roomStart ? 3 : 0),
     [filter, search] = useState(""),
     [preview, view] = useState(false),
     [error, fail] = useState(""),
@@ -188,7 +190,13 @@ export default function Designer({
     dialog.current?.showModal();
   }, []);
   useEffect(() => {
-    if (body.current) body.current.scrollTop = 0;
+    if (body.current) {
+      body.current.scrollTop = 0;
+      if (roomStart && section === 3)
+        body.current
+          .querySelector(".roomChoices")
+          ?.scrollIntoView({ block: "center" });
+    }
   }, [section]);
   function patch(v: Partial<Profile>) {
     set((old) => ({ ...old, ...v }));
@@ -240,7 +248,7 @@ export default function Designer({
     >
       <div className="designHead">
         <div>
-          <small>ORBIT HOME · 2.2</small>
+          <small>ORBIT HOME · 2.3.4</small>
           <h2>Dashboard designer</h2>
         </div>
         <button disabled={pending} aria-label="Cancel design" onClick={close}>
@@ -446,6 +454,23 @@ export default function Designer({
                   update={(xs) => patch({ nav: ["House", ...xs] })}
                 />
                 <h3>Lighting rooms</h3>
+                <div className="addGrid roomChoices">
+                  {p.rooms.map((name) => (
+                    <button
+                      key={name}
+                      aria-pressed={!p.hiddenRooms.includes(name)}
+                      onClick={() =>
+                        patch({
+                          hiddenRooms: p.hiddenRooms.includes(name)
+                            ? p.hiddenRooms.filter((x) => x !== name)
+                            : [...p.hiddenRooms, name],
+                        })
+                      }
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
                 <Sort
                   p={p}
                   patch={patch}

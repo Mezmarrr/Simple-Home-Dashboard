@@ -7,6 +7,8 @@ export const pages = [
   "Family",
   "Garden",
   "Cameras",
+  "Weather",
+  "Vacuum",
   "Contents",
   "Budget",
   "Energy",
@@ -39,6 +41,7 @@ export type Profile = {
   shortcuts: string[];
   nav: string[];
   rooms: string[];
+  hiddenRooms: string[];
   custom: boolean;
   compact: boolean;
   plan: boolean;
@@ -63,6 +66,7 @@ export const defaults = (theme = "Orbit"): Profile => ({
     ),
   ],
   rooms: Object.keys(rooms),
+  hiddenRooms: [],
   custom: false,
   compact: false,
   plan: false,
@@ -105,6 +109,7 @@ function normalize(input: Partial<Profile> | undefined, base: Profile) {
     shortcuts: list(p.shortcuts, pages.slice(1), base.shortcuts),
     nav: ["House", ...all(p.nav, base.nav.slice(1))],
     rooms: all(p.rooms, base.rooms),
+    hiddenRooms: list(p.hiddenRooms, base.rooms, []),
     custom: p.custom === true,
     compact: p.compact === true,
     plan: p.plan === true,

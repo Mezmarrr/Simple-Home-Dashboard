@@ -2,9 +2,9 @@
 
 A responsive Home Assistant dashboard for a desktop, tablet or phone. Switch between an illustrated roof and a five-room plan, assign devices, follow energy production and check server sensors. The example home is fictional.
 
-## Orbit Home 2.2
+## Orbit Home 2.3.4
 
-[Install Orbit Home 2.2](orbit-v2/README.md) alongside the original dashboard. Open **House → Design** to arrange 12 widgets, choose favourite devices and save a layout for each Home Assistant account. The React client includes a seven-tab family planner, Garden journal, Contents register, camera wall and six responsive themes. TanStack Query caches history and calendar reads. Zustand tracks the live session.
+[Install Orbit Home 2.3.4](orbit-v2/README.md) alongside the original dashboard. This release adds Weather, a robot vacuum map and controls, a wall display, animated rooftop solar and personal lighting room selections. See the [optional integrations](orbit-v2/README.md#optional-integrations) before enabling live devices. Open **House → Design** to arrange 12 widgets, choose favourite devices and save a layout for each Home Assistant account. The React client includes a seven-tab family planner, Garden journal, Contents register, camera wall and six responsive themes. TanStack Query caches history and calendar reads. Zustand tracks the live session.
 
 **Upgrading from the preview?** Signed-in users can now operate devices as soon as Home Assistant connects. Check account permissions and review the settings before deploying.
 

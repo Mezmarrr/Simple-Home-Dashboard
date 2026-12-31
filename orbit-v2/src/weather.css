@@ -1,0 +1,403 @@
+.wxPage,
+.wxLead {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.wxPage {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+}
+.wxLead {
+  grid-template-rows: auto 1fr;
+}
+.wxWide {
+  grid-column: 1/-1;
+}
+.wxPage .panel,
+.wxRadarCard,
+.wxLead > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wxPage h2,
+.wxRadar h2,
+.wxPage span,
+.wxPage a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wxPage h2,
+.wxRadar h2 {
+  margin: 0;
+}
+.wxPage h2 svg {
+  color: var(--accent);
+  flex: none;
+}
+.wxPage a,
+.wxRadar a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.84rem;
+}
+.wxPage small,
+.wxRadar small {
+  color: var(--muted);
+}
+.wxHead,
+.wxHead > div,
+.wxTimeline,
+.wxLegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wxCurrent {
+  background:
+    radial-gradient(
+      ellipse at 96% 2%,
+      color-mix(in srgb, var(--accent) 28%, transparent),
+      transparent 72%
+    ),
+    var(--card);
+}
+.wxCurrent strong {
+  font-size: clamp(40px, 5vw, 76px);
+  display: block;
+  margin-top: 18px;
+  line-height: 1;
+}
+.wxCurrent p {
+  text-transform: capitalize;
+}
+.wxCurrent .wxHead svg {
+  width: 42px;
+  height: 42px;
+}
+.wxPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.wxPair span,
+.wxHours > div {
+  background: var(--tint);
+  border-radius: var(--btn);
+  padding: 12px;
+  flex-flow: column;
+  font-size: 0.85rem;
+}
+.wxPair span b {
+  font-size: clamp(15px, 1.45vw, 22px);
+  letter-spacing: -0.03em;
+}
+.wxPage .wxAlerts p {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  font-size: 0.95rem;
+}
+.wxAlerts a,
+.wxPage summary {
+  margin-top: 12px;
+  cursor: pointer;
+}
+.wxRadarCard {
+  container-type: inline-size;
+}
+.wxRadar {
+  display: grid;
+  min-width: 0;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wxRadar button {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 8px;
+  justify-content: center;
+}
+.wxRadar button svg {
+  width: 18px;
+  height: 18px;
+}
+.wxMap {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: min(58vh, 580px);
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--btn);
+  background: color-mix(in srgb, var(--accent) 18%, var(--tint));
+  user-select: none;
+  overscroll-behavior: contain;
+}
+.wxWorld,
+.wxLand,
+.wxWorld img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wxWorld {
+  background-image:
+    linear-gradient(90deg, var(--edge) 1px, transparent 1px),
+    linear-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+}
+.wxLand {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  background: var(--card);
+}
+.wxMap .wxWorld span,
+.wxTime,
+.wxMap > b {
+  position: absolute;
+  font: 600 12px/1.4 system-ui;
+  white-space: nowrap;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border-radius: 7px;
+  padding: 2px 5px;
+  box-shadow: 0 1px 4px #0002;
+}
+.wxMap .wxWorld span:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--fg);
+  border-radius: 100%;
+  display: inline-block;
+  margin-right: 3px;
+}
+.wxPin {
+  position: absolute;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
+  background: var(--accent);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--accent);
+}
+.wxTime {
+  top: 8px;
+  left: 8px;
+  padding: 5px 8px;
+}
+.wxTools {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  display: grid;
+  gap: 3px;
+}
+.wxTools button {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 1px 6px #0002;
+}
+.wxTools button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.wxMap > b {
+  left: 6px;
+  bottom: 6px;
+  white-space: normal;
+  max-width: 70%;
+}
+.wxTimeline {
+  flex-wrap: nowrap;
+}
+.wxTimeline input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 38px;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.wxLegend i {
+  flex: 1;
+  display: block;
+  height: 7px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #cec087,
+    #00a3e0,
+    #005588,
+    #fa0,
+    #c10000,
+    #ff77ff
+  );
+}
+dialog.wxFull[open] {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  background: var(--card);
+  color: var(--fg);
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow: auto;
+  padding: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  place-items: center;
+}
+.wxFull .wxRadar {
+  width: min(100%, max(300px, 100dvh - 235px));
+}
+.wxFull .wxMap {
+  max-width: none;
+}
+.wxHours {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  scroll-snap-type: x proximity;
+  padding: 15px 0 6px;
+  scrollbar-width: thin;
+}
+.wxHours > div {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  gap: 6px;
+  scroll-snap-align: start;
+}
+.wxHours b {
+  font-size: 20px;
+}
+.wxHours svg,
+.wxDay svg {
+  color: var(--accent);
+}
+.wxDay {
+  display: grid;
+  grid-template-columns: 22px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.94rem;
+}
+.wxDay span {
+  flex-flow: column;
+  gap: 0;
+  align-items: end;
+}
+.wxDay span:last-child {
+  display: block;
+  min-width: 72px;
+  text-align: right;
+}
+.wxPage .wxAsk .wrap {
+  margin: 12px 0;
+}
+.wxPage .wxAsk button {
+  white-space: normal;
+  text-align: left;
+}
+@container (max-width:340px) {
+  .wxRadar h2 {
+    font-size: 17px;
+  }
+  .wxMap .wxWorld span {
+    font-size: 10px;
+  }
+  .wxRadar .wxTools {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 981px) and (max-width: 1350px) {
+  .app:is([data-theme="Dune"], [data-theme="Ember"]) .sidebar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .app:is([data-theme="Dune"], [data-theme="Ember"]) nav button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 900px) {
+  .wxPage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .wxPage .wxLead {
+    display: contents;
+  }
+  .wxCurrent {
+    grid-row: 1;
+  }
+  .wxPage .wxRadarCard {
+    grid-row: 2;
+  }
+  .wxPage .wxAlerts {
+    grid-row: 3;
+  }
+  .wxDay {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .wxDay span:last-child {
+    min-width: 60px;
+  }
+  .wxPage .panel {
+    padding: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .wxFull .wxRadar {
+    width: 100%;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .wxFull .wxMap {
+    grid-column: 1;
+    grid-row: 1/7;
+    max-width: calc(100dvh - 28px);
+  }
+}
+.wxCurrent {
+  container-type: inline-size;
+}
+.wxConditions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wxConditions span {
+  padding: 10px 5px;
+  text-align: center;
+}
+.wxConditions b {
+  font-size: 16px;
+}
+.wxUV svg {
+  color: var(--emphasis, var(--fg));
+}
+@container (max-width:395px) {
+  .wxConditions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wxConditions .wxUV {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: center;
+  }
+}

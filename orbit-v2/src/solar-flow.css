@@ -1,0 +1,88 @@
+[data-theme="Orbit"] {
+  --pv: #61ffe4;
+}
+[data-theme="Pearl"] {
+  --pv: #a6ccff;
+}
+[data-theme="Dune"] {
+  --pv: #edbd95;
+}
+[data-theme="Ember"] {
+  --pv: #ff9951;
+}
+[data-theme="Reef"] {
+  --pv: #48ffaf;
+}
+[data-theme="Iris"] {
+  --pv: #d3acff;
+}
+.sceneBody .roofPV {
+  position: absolute;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+  left: calc(58400% / 1600);
+  top: calc(52400% / 1000);
+  width: calc(43200% / 1600);
+  height: calc(19200% / 1000);
+  color: var(--pv, var(--accent));
+  transition: opacity 1.15s ease;
+}
+.roofPV svg,
+.roofPV .pvTrack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.roofPV .pvTrack {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.roofPV .pvRotor {
+  position: absolute;
+  width: 140%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  background: repeating-conic-gradient(
+    transparent 0deg,
+    currentColor 32deg,
+    #fff 45deg 54deg,
+    transparent 57deg 180deg
+  );
+  animation: roofSweep 4s linear infinite paused;
+}
+.roofPV[data-moving="true"] .pvRotor {
+  animation-play-state: running;
+  will-change: transform;
+}
+@keyframes roofSweep {
+  from {
+    transform: translate(-50%, -50%) rotate(0turn);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+@supports not (
+  (mask-image: linear-gradient(white, white)) or
+    (-webkit-mask-image: linear-gradient(white, white))
+) {
+  .roofPV .pvTrack {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sceneBody .roofPV {
+    transition: none;
+  }
+  .roofPV .pvTrack {
+    display: none;
+  }
+  .roofPV .pvRotor {
+    animation: none;
+  }
+}

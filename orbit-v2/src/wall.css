@@ -1,0 +1,188 @@
+.app[data-wall="true"] > .sidebar,
+.app[data-wall="true"] > main > header {
+  display: none;
+}
+.app[data-wall="true"] > main {
+  margin: 0 auto !important;
+  padding: clamp(10px, 1.6vw, 30px);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  max-width: 2400px;
+}
+.wallBar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(9px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right)) 9px
+    max(14px, env(safe-area-inset-left));
+  background: var(--card);
+  border-bottom: 1px solid var(--edge);
+  box-shadow: 0 4px 22px #0001;
+}
+.wallBar button,
+.app .wallStart {
+  min-height: 44px;
+}
+.wallBar button {
+  min-width: 44px;
+  justify-content: center;
+  gap: 6px;
+}
+.wallBar svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.wallClock,
+.wallWeather {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wallClock {
+  margin-right: auto;
+  line-height: 1.15;
+}
+.wallClock b {
+  font-size: clamp(23px, 2.4vw, 40px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.wallWeather {
+  padding: 0 1.3vw;
+  font-weight: 600;
+}
+.wallWeather svg,
+.wallClock b {
+  color: var(--accent);
+}
+.wallBar .wallExit {
+  background: var(--accent);
+  color: var(--ink);
+}
+.app .wallDim,
+.app .wallDim:hover {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 150;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.62);
+  border: none;
+  border-radius: 0;
+  transform: none;
+  touch-action: none;
+}
+@media (max-width: 1120px) {
+  .wallWeather small {
+    display: none;
+  }
+  .wallClock {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 850px) {
+  .wallBar {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .wallWeather {
+    display: none;
+  }
+  .wallBar button {
+    padding: 8px;
+  }
+  .wallBar .status {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .wallBar {
+    flex-wrap: wrap;
+  }
+  .wallClock {
+    order: -2;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+  }
+  .wallBar .status {
+    order: -1;
+  }
+  .wallBar .wallPages {
+    order: 1;
+  }
+  .wallBar .wallSleep {
+    order: 2;
+    margin-right: auto;
+    font-size: 11px;
+  }
+  .wallBar .wallPages {
+    font-size: 12px;
+  }
+  .wallBar:after {
+    content: "";
+    order: 0;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .wallBar {
+    row-gap: 3px;
+  }
+  .wallClock small {
+    display: none;
+  }
+  .wallBar .wallExit {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  .wallBar button {
+    padding: 6px;
+  }
+  .wallBar .wallExit svg,
+  .wallBar .status.live {
+    display: none;
+  }
+  .wallBar .wallPages svg {
+    display: none;
+  }
+  .wallBar .status:not(.live) {
+    order: 3;
+  }
+  .wallBar .wallSleep {
+    gap: 3px;
+  }
+}
+@media (max-width: 700px) {
+  .app .actions button.wallStart {
+    font-size: 12px;
+    padding: 7px;
+    min-height: 40px;
+  }
+  .app .actions {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .actions button.wallStart svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .app .actions button.wallStart {
+    flex-basis: 100%;
+    order: 5;
+    justify-content: center;
+  }
+}
+
+.app[data-wall="true"] dialog .choices .navItem {
+  display: flex;
+}

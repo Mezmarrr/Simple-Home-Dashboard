@@ -21,6 +21,7 @@ const styles: Record<string, string> = {
 };
 const planner = {
   weather: settings.weather,
+  verse: settings.verse,
   idle: settings.idle,
   people: settings.calendars,
 };

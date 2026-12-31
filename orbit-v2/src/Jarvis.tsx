@@ -1,3 +1,4 @@
+import { takeQuestion } from "./Weather";
 import { settings } from "./settings";
 import { useEffect, useRef, useState } from "react";
 import { connection, enabled, request, useEntity, useSession } from "./ha";
@@ -60,6 +61,12 @@ export default function Jarvis() {
   useEffect(() => {
     if (box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [log, busy]);
+  useEffect(() => {
+    if (write) {
+      const q = takeQuestion();
+      if (q) void ask(q);
+    }
+  }, [write]);
   async function ask(question: string) {
     const c = connection();
     if (!enabled() || !c || !question.trim() || busy) return;

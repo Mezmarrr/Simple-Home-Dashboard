@@ -1,0 +1,121 @@
+.botPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.botPage .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.botMap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.botMap .botImage {
+  width: 100%;
+  min-height: 190px;
+  max-height: 62vh;
+  flex: 1;
+  object-fit: contain;
+  border-radius: var(--btn);
+  background: var(--tint);
+}
+.botMap dialog[open] {
+  width: 98vw;
+  max-width: none;
+  max-height: 98dvh;
+  padding: 12px;
+}
+.botMap dialog img {
+  display: block;
+  width: 100%;
+  height: calc(95dvh - 75px);
+  object-fit: contain;
+}
+.botPage h2,
+.botPage .badge,
+.botRooms {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.botControls > strong {
+  display: block;
+  margin-top: 16px;
+}
+.botControls h3 {
+  margin: 18px 0 10px;
+}
+.botPage button {
+  min-height: 44px;
+  white-space: normal;
+}
+.botActions,
+.botOptions,
+.botStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 16px 0 9px;
+}
+.botPage .botActions button {
+  justify-content: center;
+  padding: 10px 6px;
+}
+.botPage .botActions button svg {
+  width: 17px;
+  flex: none;
+}
+.botRooms button[aria-pressed="true"],
+.designer .roomChoices button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.botOptions label,
+.botStats div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.botOptions select {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--btn);
+  color: var(--fg);
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  padding: 10px;
+  font: inherit;
+  min-height: 44px;
+}
+.botStats div {
+  padding: 12px;
+  border-radius: var(--btn);
+  background: var(--tint);
+}
+.botPage button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 940px) {
+  .botPage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .botMap .botImage {
+    height: 36dvh;
+    flex: none;
+  }
+}
+@media (max-width: 460px) {
+  .botOptions {
+    grid-template-columns: 1fr;
+  }
+  .botActions button {
+    font-size: 13px;
+  }
+  .botPage .panel {
+    padding: 14px;
+  }
+}

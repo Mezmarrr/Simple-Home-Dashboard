@@ -22,7 +22,7 @@ export default function mount({
       tabs = [
         "Today",
         "Calendar",
-        "Chores",
+        "To-Do-List",
         "Rewards",
         "Meals",
         "Cookbook",
@@ -846,6 +846,7 @@ export default function mount({
           ),
         );
         body.append(hero);
+        const verse = H.states[C.verse]; if(verse && !["unknown","unavailable"].includes(verse.state)){hero.append(node("p",String(verse.attributes.text || verse.state)),node("small",String(verse.attributes.reference || "Verse of the day")))}
         const schedule = panel("Today’s plans");
         for (const e of brief) {
           const row = box(
@@ -878,7 +879,7 @@ export default function mount({
           ),
         );
       }
-      if (!members.length && ["Chores", "Rewards"].includes(tab)) {
+      if (!members.length && ["To-Do-List", "Rewards"].includes(tab)) {
         body.append(
           panel(
             "Set up members",
@@ -890,9 +891,9 @@ export default function mount({
         );
         return;
       }
-      if (tab === "Chores") {
+      if (tab === "To-Do-List") {
         header(
-          "Chores",
+          "To-Do-List",
           add("Chore"),
           btn("Clear completed", () => {
             if (confirm("Clear completed chores and keep earned stars?"))

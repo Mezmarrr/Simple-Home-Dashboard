@@ -6,6 +6,23 @@ const lights = [
   "light.example_four",
 ];
 export const settings = {
+  capacityWatts: 5000,
+  robot: {
+    vacuum: "vacuum.example_robot",
+    cam: "camera.example_map",
+    metrics: "sensor.example_robot_",
+    mode: "select.example_mode",
+    suction: "select.example_suction",
+    water: "select.example_water",
+  },
+  remaining: "sensor.example_remaining",
+  tomorrow: "sensor.example_tomorrow",
+  environment: {
+    dir: "",
+    zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    places: [] as [string, number, number][],
+    land: false,
+  },
   idle: 0,
   calendars: [["calendar.example", "Example", "#b3dedc"]] as [
     string,
@@ -24,6 +41,7 @@ export const settings = {
   mapId: "input_text.example_pins",
   power: "sensor.example_generation",
   solar: "sensor.example_daily_energy",
+  verse: "sensor.example_verse",
   weather: "weather.example",
   fan: "fan.example",
   particles: "sensor.example_pm25",

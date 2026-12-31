@@ -440,3 +440,5 @@ dialog.designer[open] {
     padding: 8px;
   }
 }
+
+.designer .roomChoices button[aria-pressed=true]{background:var(--accent);color:var(--ink)}

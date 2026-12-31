@@ -16,6 +16,7 @@ set('calendar.example','off',{supported_features:7})
 set('sun.sun','above_horizon',{next_setting:new Date().toISOString()})
 for(const id of ['one','two','three','four'])set('light.example_'+id,'on')
 set('camera.example','idle')
+set('vacuum.example_robot','docked',{rooms:{Map:[{id:1,name:'Studio'}]}})
 document.querySelector('home-assistant').hass={auth:{accessToken:'mock'},user:{id:sessionStorage.getItem('account')||'qa'},connection:{haVersion:'2026.6.2',connected:true,
  addEventListener(k,f){(listeners[k]??=[]).push(f)},removeEventListener(){},
  async subscribeMessage(f,m){calls.push(m);if(m.type==='subscribe_entities'){window.push=f;setTimeout(()=>f({a}),20)}
@@ -63,7 +64,7 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
     for (let i = 0; i < 6; i++) {
       await l(".actions button").last().click();
       await l("dialog .choices button").nth(i).click();
-      await l("dialog .accent").click();
+      await l("dialog[open] .accent").click();
       const issues = await frame.evaluate(() => {
         const all = (s) => [...document.querySelectorAll(s)],
           tiles = all(".stat"),
@@ -97,7 +98,7 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
           bad.push("overlap");
         if (
           all("nav button").filter((b) => b.offsetWidth).length !==
-          (innerWidth <= 980 ? 5 : 10)
+          (innerWidth <= 980 ? 5 : 12)
         )
           bad.push("nav");
         return bad;
@@ -116,16 +117,22 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
     "Jarvis",
     "Servers",
     "Cameras",
-    "Settings",
+    "Weather","Vacuum","Settings",
     "House",
   ]) {
     const tab = l("nav button").getByText(name, { exact: true });
     if (await tab.isVisible()) await tab.click();
     else {
       await l(".more").click();
-      await l("dialog button").getByText(name, { exact: true }).click();
+      await l("dialog[open] button").getByText(name, { exact: true }).click();
     }
     await p.waitForTimeout(110);
+    if(name==="Weather")await l(".wxUV").waitFor({timeout:5000})
+    if(name==="Vacuum"){
+      await l(".botRooms button").getByText("Studio").click({timeout:5000})
+      await l("button").getByText("Clean selected").click()
+      await l("dialog[open] button").getByText("Cancel").click()
+    }
     if (name === "Family") {
       const hub = l(".nativePanel");
       await hub.locator("#hStatus").filter({ hasText: "Synced" }).waitFor();
@@ -134,7 +141,7 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
         await p.setViewportSize({ width, height: 860 });
         for (const t of [
           "Calendar",
-          "Chores",
+          "To-Do-List",
           "Rewards",
           "Meals",
           "Cookbook",
@@ -339,7 +346,7 @@ window.disconnect=()=>{document.querySelector('home-assistant').hass.connection.
     for (let i = 0; i < 6; i++) {
       await l(".actions button").last().click();
       await l("dialog .choices button").nth(i).click();
-      await l("dialog .accent").click();
+      await l("dialog[open] .accent").click();
       await l("dialog[open]").waitFor({ state: "hidden" });
       const bad = await overflow();
       if (bad.length) failed.push([width, i, bad]);

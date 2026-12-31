@@ -1,3 +1,4 @@
+import SolarFlow from "./SolarFlow";
 import { Fragment } from "react";
 import type { Profile } from "./profile";
 import { Personal } from "./Personal";
@@ -121,6 +122,7 @@ function HouseView({ floor = false }: { floor?: boolean }) {
           src={url + "roof.svg"}
           alt="Aerial house view"
         />
+        {!plan && <SolarFlow />}
         {plan && (
           <>
             <img src={url + "plan.svg"} alt="Room plan" />
@@ -184,6 +186,12 @@ export function Lighting({ order = Object.keys(rooms) }: { order?: string[] }) {
     <article className="panel lighting">
       <div className="line">
         <h2>Lighting</h2>
+        <button
+          aria-label="Choose lighting rooms"
+          onClick={() => window.dispatchEvent(new Event("orbit:rooms"))}
+        >
+          Rooms
+        </button>
         <span className="badge">
           {known ? watts + " W" : "—"} est.
           {known < down.length ? " · partial" : ""}
@@ -384,7 +392,9 @@ export function Energy({ profile }: { profile: Profile }) {
           refreshes every five minutes.
         </small>
       </article>
-      <Lighting order={profile.rooms} />
+      <Lighting
+        order={profile.rooms.filter((r) => !profile.hiddenRooms.includes(r))}
+      />
       <Air />
     </div>
   );

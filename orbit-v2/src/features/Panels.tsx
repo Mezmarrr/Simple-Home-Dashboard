@@ -6,7 +6,7 @@ export function Family() {
           {[
             "Today",
             "Calendar",
-            "Chores",
+            "To-Do-List",
             "Rewards",
             "Meals",
             "Cookbook",

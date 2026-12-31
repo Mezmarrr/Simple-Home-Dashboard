@@ -1,3 +1,5 @@
+import { WallBar, useWall } from "./Wall";
+import { Bot, CloudSun, Monitor } from "lucide-react";
 import { useProfile } from "./profile";
 import { Avatar } from "./Personal";
 import "./designer.css";
@@ -43,6 +45,8 @@ const pages = {
   Family: CalendarDays,
   Garden: Flower2,
   Cameras: Camera,
+  Weather: CloudSun,
+  Vacuum: Bot,
   Contents: Package,
   Budget: Wallet,
   Energy: Sun,
@@ -59,6 +63,8 @@ const labels = [
   "Lagoon · instruments",
   "Twilight · tiles first",
 ];
+const Weather = lazy(() => import("./Weather")),
+  Vacuum = lazy(() => import("./Vacuum"));
 const Designer = lazy(() => import("./Designer"));
 const date = (format: Intl.DateTimeFormatOptions) =>
   new Date().toLocaleString(undefined, format);
@@ -84,6 +90,8 @@ class Boundary extends Component<{ children: ReactNode }, { broken: boolean }> {
 function App() {
   const { status, user } = useSession();
   const { profile, save, ready, saving, error, retry } = useProfile();
+  const wall = useWall(user),
+    [roomStart, roomsFirst] = useState(false);
   const primary = profile.nav.slice(0, 4);
   const [editing, edit] = useState(false),
     [problem, issue] = useState("");
@@ -99,9 +107,17 @@ function App() {
     [theme, paint] = useState("Orbit"),
     [alert, tell] = useState("");
   useEffect(() => {
+    const choose = () => {
+      roomsFirst(true);
+      edit(true);
+    };
+    window.addEventListener("orbit:rooms", choose);
     const appearance = () => open("Appearance");
     window.addEventListener("orbit:appearance", appearance);
-    return () => window.removeEventListener("orbit:appearance", appearance);
+    return () => {
+      window.removeEventListener("orbit:appearance", appearance);
+      window.removeEventListener("orbit:rooms", choose);
+    };
   }, []);
   const dlg = useRef<HTMLDialogElement>(null);
   const [, tick] = useState(0);
@@ -133,7 +149,7 @@ function App() {
   useEffect(() => {
     if (status !== "Live") {
       go("House");
-      edit(false);
+      (roomsFirst(false), edit(false));
       open("");
     }
   }, [status]);
@@ -159,12 +175,25 @@ function App() {
   };
   return (
     <Go.Provider value={navigate}>
-      <div className="app" data-theme={theme} data-compact={profile.compact}>
+      <div
+        className="app"
+        data-wall={wall.on}
+        data-theme={theme}
+        data-compact={profile.compact}
+      >
+        {wall.on && (
+          <WallBar
+            page={page}
+            full={wall.full}
+            menu={() => open("Pages")}
+            exit={() => wall.change(false)}
+          />
+        )}
         <aside className="sidebar">
           <div className="brand">
             <Orbit />
             <span>
-              Orbit <b>2.2</b>
+              Orbit <b>2.3.4</b>
             </span>
           </div>
           <nav>
@@ -187,7 +216,7 @@ function App() {
           <header>
             <div>
               <div className="eyebrow">
-                ORBIT HOME <span>2.2</span>
+                ORBIT HOME <span>2.3.4</span>
               </div>
               <div className="titleRow">
                 {page === "House" && <Avatar p={profile} />}
@@ -205,6 +234,16 @@ function App() {
               </small>
             </div>
             <div className="actions">
+              {page === "House" && (
+                <button
+                  className="wallStart"
+                  disabled={!ready}
+                  onClick={() => wall.change(true)}
+                >
+                  <Monitor />
+                  Wall display
+                </button>
+              )}
               <span className={"status " + (status === "Live" ? "live" : "")}>
                 {status}
               </span>
@@ -262,6 +301,10 @@ function App() {
             <Suspense fallback={<p>Opening {page}…</p>}>
               {page === "House" ? (
                 <Home profile={profile} />
+              ) : page === "Weather" ? (
+                <Weather />
+              ) : page === "Vacuum" ? (
+                <Vacuum />
               ) : page === "Energy" ? (
                 <Energy profile={profile} />
               ) : page === "Servers" ? (
@@ -310,13 +353,14 @@ function App() {
           <Boundary>
             <Suspense fallback={<div className="toast">Opening designer…</div>}>
               <Designer
+                roomStart={roomStart}
                 key={user}
                 initial={profile}
-                close={() => edit(false)}
+                close={() => (roomsFirst(false), edit(false))}
                 saving={saving}
                 save={async (p) => {
                   await save(p);
-                  edit(false);
+                  (roomsFirst(false), edit(false));
                   tell("Design saved");
                   setTimeout(() => tell(""), 2400);
                 }}
@@ -343,7 +387,9 @@ function App() {
               <X />
             </button>
           </div>
-          {modal === "More pages" ? (
+          {modal === "Pages" ? (
+            <div className="choices">{profile.nav.map(link)}</div>
+          ) : modal === "More pages" ? (
             <div className="choices">
               {profile.nav.filter((p) => !primary.includes(p)).map(link)}
             </div>
